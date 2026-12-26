@@ -1,0 +1,2153 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[a4paper,textwidth=151mm,textheight=238mm,headheight=14pt,headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{26,63,100}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Three-dimensional Keller--Segel shrinkers with a diffusing signal},
+ pdfauthor={Peiwei Wu and Qian Peng},
+ pdfsubject={Self-similar blow-up, stability and critical concentration in chemotaxis}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\K}{\mathcal K}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\uav}{\overline U}
+\newcommand{\vav}{\overline V}
+\newcommand{\secnum}[1]{Section~\ref{#1}}
+\newcommand{\thm}[1]{Theorem~\ref{#1}}
+\newcommand{\lem}[1]{Lemma~\ref{#1}}
+\newcommand{\prop}[1]{Proposition~\ref{#1}}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\erfc}{erfc}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{\def\@oddfoot{}\def\@evenfoot{}%
+  \def\@oddhead{\small\itshape Keller--Segel shrinkers with a diffusing signal\hfil\normalfont\small\thepage}%
+  \def\@evenhead{\normalfont\small\thepage\hfil\itshape Peiwei Wu and Qian Peng}}
+\makeatother
+\pagestyle{paper}
+
+\title{\bfseries\LARGE Three-dimensional Keller--Segel shrinkers\\[3pt]with a diffusing signal}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The three-dimensional Keller--Segel system admits infinitely many
+positive radial shrinking densities for every positive signal relaxation
+time. On any bounded interval of relaxation times we construct
+continuous branches from the elliptic limit. Successive central
+densities have limiting ratio \(\exp(4\pi/\sqrt7)\).
+Each profile occurs at Type I blow-up from smooth compactly supported
+data, including nonradial data. For small relaxation time the
+continuation of the explicit elliptic profile is stable modulo time and
+translation, and its basin includes data with zero initial signal.
+In this regime and in the elliptic limit we prescribe the same mass,
+strong \(L^{3/2}\) norm and Morrey concentration over all balls for a
+global solution and a blowing-up solution over an open range of triples.
+For every bounded nonnegative shrinker density \(U\not\equiv0\)
+with bounded field, the measures \(r^2U(r\omega)\dd\omega\) converge
+weakly to a finite nonzero measure on the sphere.
+\end{abstract}
+
+\section*{Introduction}
+\pdfbookmark[1]{Introduction}{intro}
+Consider the Cauchy problem on \(\R^3\)
+\begin{equation}\label{eq:ks}
+ u_t=\Delta u-\nabla\cdot(u\nabla v),\qquad
+ \tau v_t=\Delta v+u,\qquad \tau\ge0 .
+\end{equation}
+For a population \(u\) concentrating at a point, the diffusion time of the
+signal \(v\) across the concentrating region has the same scaling as the
+time left until blow-up. Even a small positive \(\tau\) can therefore
+affect the profile problem. We ask which shrinking solutions survive
+signal diffusion, which of them attract finite-mass data, and how much
+the initial concentration tells us about blow-up.
+
+Write PE for the parabolic--elliptic equation \(\tau=0\) and PP for
+the parabolic--parabolic system \(\tau>0\). We normalize the field by
+\[
+ w=-\Delta v,\qquad \nabla v=Kw,\qquad
+ K=\nabla(-\Delta)^{-1},
+\]
+where \(K\) has kernel \(-x/(4\pi |x|^3)\), or equivalently
+Fourier symbol \(\ii\xi/|\xi|^2\). For bounded \(L^2\) sources the
+field integral converges absolutely, by local integrability and
+Cauchy--Schwarz at infinity. The undifferentiated Newtonian integral
+can diverge for an inverse-square tail, so we recover the potential
+from its gradient. In PE \(w=u\). In PP the second equation fixes the spatially
+constant part of \(v\) up to a time-independent constant. For a terminal
+time \(T>0\) and center \(x_*\) put \(s=T-t\), \(y=(x-x_*)/\sqrt{s}\)
+and \(\sigma=\log(T/s)\). A shrinker has the form
+\begin{equation}\label{eq:ansatz}
+ u(t,x)=s^{-1}U(y),\qquad v(t,x)=V(y)-b\log s,\qquad W=-\Delta V .
+\end{equation}
+In particular \(w(t,x)=s^{-1}W(y)\). With \(D_0=1+\tfrac12y\cdot\nabla\)
+the equations for the profiles are
+\[
+ \Delta U-\nabla\cdot(U\nabla V)=D_0 U,\qquad
+ U-W=\tau\bigl(b+\tfrac12y\cdot\nabla V\bigr).
+\]
+The logarithmic term allows a nonzero \(b\) in PP. The radial profile potentials
+constructed below tend to \(-\infty\) at spatial infinity.
+For our compact nonnegative PP data the physical signal stays
+nonnegative. We prove convergence of the rescaled sources \(u,w\)
+and the field \(\nabla v\).
+
+\subsection*{Background and main results}
+In PE, Herrero, Medina and Velázquez~\cite{HMV} obtained multiplicity
+by shooting. Nguyen, Wang and Zhang~\cite[Theorem 1.1]{NWZ} matched
+an oscillating steady core to an exterior solution in dimensions three
+to nine. In three dimensions the core oscillates about the singular
+density \(2/|y|^2\). In PP the same singular density persists, but the
+exterior problem has two growing modes. Matching the density alone
+leaves the signal free to grow exponentially. We prove that the extra
+matching condition is independent at every positive \(\tau\), including
+equal diffusivities, and determine how the two tails vary together.
+
+In the radial PE problem, Collot and Zhang~\cite[Theorem 1.3]{CZ} proved finite-codimensional stability and obtained compactly
+supported examples. Li and Zhou~\cite{LZ} proved nonradial stability of the
+explicit three-dimensional PE profile. Li, Sun and Zhang~\cite{LSZ}
+give a spectral count for higher PE profiles. For PP, Winkler's
+finite-time blow-up criterion~\cite[Theorem 1.1]{W} concerns radial
+data on a ball with signal degradation. The stability theorem of Alvarez
+Borges, Carrapatoso and Mischler~\cite[Theorem 1.1]{ACM} concerns
+forward self-similarity in the plane. Wang, Xin and Zhang~\cite{WXZ} discuss the problem of
+identifying three-dimensional PP blow-up profiles in their numerical
+study. Here we construct solutions converging to prescribed backward
+profiles on \(\R^3\). To transfer
+stability from PE one must retain the free signal evolution. Its norm
+on the source space does not vanish as \(\tau\downarrow0\), even at
+positive times. The field in the density flux satisfies a better estimate.
+
+We work in the unweighted space \(X=H^2(\R^3)\) and write
+\(X^2=X\times X\).
+We call blow-up \emph{Type I} when
+\[
+ 0<\liminf_{t\uparrow T}s\|u(t)\|_\infty
+ \le\limsup_{t\uparrow T}s\|u(t)\|_\infty<\infty .
+\]
+
+\begin{theorem}[Radial families]\label{thm:A}
+For every \(0<\tau_*<\infty\) there are smooth radial
+solutions of \eqref{eq:ks} of the form \eqref{eq:ansatz} for \(0\le\tau\le\tau_*\), indexed by
+all sufficiently large integers \(n\). Their sources
+\((U_n,W_n)\in X^2\) depend continuously on \(\tau\) and \(U_n>0\).
+For each profile, with \(A=A_n>0\), \(b=b_n>0\),
+\[
+ U(r)=\frac A{r^2}+O(r^{-4}),\qquad
+ V'(r)=-\frac{2b}r+O(r^{-3}),\qquad
+ W(r)=\frac{2b}{r^2}+O(r^{-4}).
+\]
+In PE we choose \(2b=A\). Uniformly on the parameter interval,
+\[
+ U_n(0)\longrightarrow\infty,\qquad
+ \frac{U_{n+1}(0)}{U_n(0)}\longrightarrow\e^{4\pi/\sqrt7},
+ \qquad (A_n,b_n)\longrightarrow(2,1).
+\]
+The sign of \(A_n-2\) alternates. At each fixed \(\tau>0\),
+\[
+ \frac{2b_n-2}{A_n-2}\longrightarrow \gamma_\tau,\qquad 0<\gamma_\tau<1 .
+\]
+\end{theorem}
+
+Each half-turn of the core gives one solution in the matching
+neighborhood described in \secnum{sec:limit}. Keeping either parity
+gives the full-turn ratio \(\exp(8\pi/\sqrt7)\). This is a local
+enumeration. We do not classify all radial profiles.
+
+A different question is local uniqueness near the explicit
+PE density
+\[
+ P(y)=\frac{4(6+|y|^2)}{(2+|y|^2)^2}.
+\]
+To describe critical perturbations, put
+\(\K(g)=\sup_{h>0}h^{1/4}\|\e^{h\Delta}g\|_2\) and use the sum on
+pairs. This norm is invariant under \(g(x)\mapsto\lambda^2g(\lambda x)\).
+
+\begin{theorem}[The fundamental branch]\label{thm:B}
+For \(0<\tau<\tau_0\) with \(\tau_0\) sufficiently small, the stationary
+similarity equations for the sources have a unique pair
+\((U_\tau,W_\tau)\) in a fixed \(X^2\) neighborhood of \((P,P)\).
+It is radial, \(U_\tau>0\), and \((U_\tau,W_\tau)\to(P,P)\) in \(X^2\).
+It has the tail expansions of \thm{thm:A} with positive coefficients.
+On \(X^2\) the linearized generator in similarity time has only the
+semisimple eigenvalues \(1\) and \(1/2\), of respective multiplicities
+one and three, to the right of a fixed negative line. The complementary
+semigroup decays exponentially, uniformly in \(\tau\).
+
+\smallskip\noindent
+\emph{Sobolev data.}
+There are constants \(\epsilon,\eta>0\) independent of \(\tau\) such
+that if \((u_0,w_0)\) lies within \(\epsilon\) in \(X^2\) of either
+\((P,0)\) or \((U_\tau,W_\tau)\), the solution blows up at a time \(T\)
+near one and a center \(x_*\) near zero. For \(0\le t<T\),
+\begin{equation}\label{eq:rate}
+ \big\|s(u,w)(t,x_*+\sqrt{s}\,\cdot)-(U_\tau,W_\tau)\big\|_{X^2}
+       \le C s^\eta .
+\end{equation}
+
+\noindent
+\emph{Critical initial traces.}
+For tempered distributional traces satisfying
+\[
+ \K(u_0-P)+\tau^{1/4}\K(w_0)<\epsilon
+\]
+the same Type I conclusion holds with \eqref{eq:rate} asserted only for
+\(t_0\le t<T\), after a fixed positive restart time \(t_0\).
+Uniqueness for these traces is in the small local mild class of
+\secnum{sec:critical}. For \(\K(u_0-P)<\epsilon\) one may fix any \(w_0\)
+of finite \(\K\) norm and take \(\tau\) sufficiently small. Small perturbations in
+\(L^{3/2,\infty}\) or \(L^{3/2}\) are allowed.
+
+Both data statements hold without symmetry. They include the PE case
+with \(U_0=P\) and the second component omitted. The Sobolev basin
+contains smooth nonnegative compactly supported densities with zero
+initial PP signal.
+\end{theorem}
+
+An open set of densities leading to blow-up need not be recognizable by
+the size of a norm. Following the concentration questions in the radial PE
+theory of Biler and Zienkiewicz~\cite[Corollary 2.10]{BZ}, we use
+\begin{equation}\label{eq:morrey}
+ \M(f)=\sup_{a\in\R^3,\ R>0}\frac1{4\pi R}
+                          \int_{B(a,R)}|f(x)|\dd x .
+\end{equation}
+Their radial concentration uses centered balls. Our supremum
+includes off-center balls, even for radial data.
+
+\begin{theorem}[Equal critical quantities and opposite outcomes]\label{thm:C}
+There are \(\tau_c,N_0>0\) and a nonempty open interval
+\(J\subset(2,\infty)\) such that for every
+\[
+ 0\le\tau<\tau_c,\qquad M>0,\qquad N\ge N_0,\qquad c\in J
+\]
+there exist nonnegative radial \(f,g\in C_c^\infty(\R^3)\) with
+\[
+ \int_{\R^3}f=\int_{\R^3}g=M,\qquad
+ \|f\|_{3/2}=\|g\|_{3/2}=N,\qquad \M(f)=\M(g)=c .
+\]
+The solution from \(f\) blows up in finite time at Type I rate, whereas
+the solution from \(g\) is global. In PP both have \(v_0=0\).
+\end{theorem}
+
+The interval can be chosen arbitrarily close to the maximal
+concentration of the regular steady PE core, on its upper side.
+Theorem~\ref{thm:C} leaves open optimal one-sided criteria and
+thresholds on prescribed rays. The mass comparison concerns linear diffusion in
+\eqref{eq:ks}. The mass-critical porous-medium law in three dimensions
+has exponent \(4/3\) and gives a different problem~\cite{WP}.
+
+\begin{theorem}[Realization by compact data]\label{thm:D}
+Fix \(\tau>0\) and a profile from \thm{thm:A}. At \(T=1\), \(x_*=0\)
+it has a local strong stable manifold of finite codimension in the full
+source space \(X^2\). The linearized semigroup decays exponentially
+on its tangent space at the profile. The manifold contains
+\((u_0,-\Delta v_0)\) with \(u_0,v_0\in C_c^\infty(\R^3)\) nonnegative,
+including examples with nonradial density. For these data the solution
+blows up at Type I rate and satisfies \eqref{eq:rate} with the chosen
+profile in place of \((U_\tau,W_\tau)\) and a positive exponent
+depending on the profile and \(\tau\). At \(\tau=0\) the same
+assertions hold in \(X\) for the density alone.
+\end{theorem}
+
+In PP the signal is chosen in the construction. At every positive
+\(\tau\) one can also match this signal, the density mass and the strong
+norm for two different outcomes (Corollary~\ref{cor:signal}).
+The realization also persists under linear signal degradation
+(Corollary~\ref{cor:loss}). It requires only a separation of spectral
+subspaces, so the number of unstable modes can remain unknown.
+
+\begin{theorem}[Angular trace of an exact shrinker]\label{thm:E}
+Let \(\tau\ge0\) and let \eqref{eq:ansatz} be a smooth exact solution of
+\eqref{eq:ks}. Suppose
+\[
+ U\ge0,\qquad U\not\equiv 0,\qquad U\in L^\infty(\R^3),\qquad
+ \|\nabla V\|_\infty<\infty .
+\]
+With \(\overline F(r)=(4\pi)^{-1}\int_{\mathbb S^2}F(r\omega)\dd\omega\),
+there is \(0<A<\infty\) such that
+\[
+ \uav(r)=A r^{-2}\bigl(1+O(r^{-1})\bigr),\qquad
+ \frac1{4\pi r}\int_{|y|<r}U(y)\dd y=A+O(r^{-1}) .
+\]
+More precisely there is a positive Borel measure \(\nu\) on
+\(\mathbb S^2\) of mass \(A\) such that, for every Lipschitz \(\varphi\)
+and all large \(r\),
+\[
+ \left|r^2\overline{U\varphi}(r)-\int_{\mathbb S^2}\varphi\dd\nu\right|
+ \le \frac{C}{r}\big(\|\varphi\|_\infty+\operatorname{Lip}(\varphi)\big),
+ \qquad \varphi(y)=\varphi(y/|y|).
+\]
+In particular \(U\) belongs to neither \(L^1\) nor \(L^{3/2}\).
+If \(\tau>0\), then
+\[
+ b=\frac{\int_{\R^3}U(y)\e^{-\tau|y|^2/4}\dd y}
+          {\tau\int_{\R^3}\e^{-\tau|y|^2/4}\dd y}>0,\qquad
+ \vav(r)=-2b\log r+O(1).
+\]
+\end{theorem}
+
+Chabi and Souplet~\cite{CS} derive a pointwise final profile for
+radially decreasing PE solutions under their blow-up hypotheses.
+Theorem~\ref{thm:E} starts from an exact solution and allows angular
+dependence. The limit is weak, with a rate for Lipschitz tests. In PP it excludes both
+a bounded-below potential and a strictly stationary rescaled potential. The condition \(U\not\equiv0\) is essential, as the pair \(U=0,V=1\)
+with \(b=0\) illustrates.
+
+\subsection*{Organization of the proofs}
+Sections~\ref{sec:radial}--\ref{sec:matching} solve the two boundary
+conditions at infinity by an entire solution of the linearized equations
+and a signed adjoint pairing. \secnum{sec:limit} resolves the singular
+limit of the exterior signal and matches the branches uniformly. Sections~\ref{sec:flow}--\ref{sec:critical} prove
+\thm{thm:B} by comparing time-one maps while retaining the free signal.
+Sections~\ref{sec:finite}--\ref{sec:global} use the steady core twice,
+to obtain blow-up data of controlled concentration and a global solution
+with the same concentration. Sections~\ref{sec:all} and~\ref{sec:mean}
+prove Theorems~\ref{thm:D} and~\ref{thm:E}. The only external spectral
+input for Theorems~\ref{thm:A}--\ref{thm:E} is the PE estimate of
+Li and Zhou for \thm{thm:B}. \secnum{sec:extra} gives a separate
+conditional count for the branches starting at the PE profiles
+of~\cite{LSZ}.
+
+\section{Radial profiles at the two ends}\label{sec:radial}
+The singular solution \(U=2/r^2\), \(V=-2\log r\), \(b=1\) on
+\(r>0\) solves the profile equations for every \(\tau\). It is a useful
+reference because a regular solution with large central density spends
+a long interval of logarithmic radius near it. We first describe the
+admissible perturbations at infinity and the regular solutions at zero.
+
+For a radial pair write
+\[
+ H=\frac1r\int_0^r U(a)a^2\dd a,\quad L=-rV',\quad
+ D=r\partial_r,\quad p=DH,\quad d=L-H,\quad z=r^2/4 .
+\]
+Thus \(U=(H+p)/r^2\) and \(W=(L+DL)/r^2\).
+Integration of the density equation from the center gives
+\(2r^2(U'-UV')=r^3U-rH\). The signal equation gives
+\(U-W=\tau(b-L/2)\). Substituting for \(U,W\) yields
+\begin{equation}\label{eq:radial}
+ DH=p,\qquad Dp=(1-L+2z)p-(L-2)H,\qquad
+ Dd=-d+2\tau z(L-2b).
+\end{equation}
+Conversely, differentiation of the flux identity recovers the density
+equation. In PE regularity forces \(d=0\). Set \(x=H-2\), \(B=2b-2\)
+and \(Y=(x,p,d)\). As functions of \(z\), the equations become
+\begin{equation}\label{eq:outer}
+ \begin{aligned}
+ x_z&=p/(2z),\\
+ p_z&=p-\frac{(1+x+d)p+(x+d)(2+x)}{2z},\\
+ d_z&=\bigl(\tau-1/(2z)\bigr)d+\tau(x-B).
+ \end{aligned}
+\end{equation}
+
+\subsection{The bounded solutions at infinity}
+Fix \(\tau>0\) and a matching radius \(r_0>0\). For small \(\alpha,B\)
+we construct a family \(\OO(\alpha,B)\) on \([r_0,\infty)\) with
+\(Y(\infty)=(\alpha,0,B-\alpha)\). We also write \(\OO(\alpha,B)\)
+for its value at \(r_0\). Both \(p\) and \(d\) have growing homogeneous
+solutions at infinity. Integrating these two equations backwards
+eliminates them. For \(z\ge Z\) use \(p\) as the unknown and set
+\begin{equation}\label{eq:fixed}
+ \begin{aligned}
+ x(z)&=\alpha-\int_z^\infty p(a)\frac{\dd a}{2a},\\
+ d(z)&=\tau\int_z^\infty \e^{-\tau(a-z)}\sqrt{a/z}\,(B-x(a))\dd a,\\
+ (\mathcal T p)(z)&=\int_z^\infty \e^{-(a-z)}
+ \big[(1+x+d)p+(x+d)(2+x)\big](a)\frac{\dd a}{2a} .
+ \end{aligned}
+\end{equation}
+Use the unit ball for \(\|p\|_*=\sup_{z\ge Z}z|p(z)|\). At fixed parameters
+\[
+ |\delta x(a)|\le\frac{\|\delta p\|_*}{2a},\qquad
+ |\delta d(z)|\le\frac{\|\delta p\|_*}{2z},
+\]
+since \(\sqrt{a/z}/a\le1/z\) for \(a\ge z\). The Lipschitz constant
+of \(\mathcal T\) is at most \(C_\tau/Z\) for \(Z\ge1\), and
+\(\|\mathcal T0\|_*\le C_\tau(|\alpha|+|B|)\). Choose \(Z\) large
+and then the parameters small. Contraction, also for complex parameters,
+gives analytic dependence. The zero-parameter solution is identically
+zero in these coordinates, so finite-interval continuation down to
+\(r_0\) preserves this dependence after shrinking the parameter set.
+For PE omit \(d,B\).
+
+The three differences \(x-\alpha,p,d-(B-\alpha)\) are \(O_\tau(z^{-1})\).
+For the last one use \(\sqrt{1+h/z}-1\le h/(2z)\) with \(a=z+h\).
+Their first and second \(z\)-derivatives are \(O_\tau(z^{-2})\) and
+\(O_\tau(z^{-3})\), respectively. Indeed \(x_z=O(z^{-2})\), so the
+shifted integral gives \(d_z=O_\tau(z^{-2})\). The differential
+equation first gives \(p_z=O_\tau(z^{-1})\). Differentiation under the
+last integral improves this to \(O_\tau(z^{-2})\). Now \(x_{zz}\)
+and the shifted \(d_{zz}\) are \(O_\tau(z^{-3})\). Repeat the argument
+for \(p_{zz}\), starting with \(O_\tau(z^{-2})\) from \eqref{eq:outer}.
+These estimates also hold after differentiation in the parameters,
+by analytic dependence on a slightly larger parameter set.
+
+In particular \(L=2b+O_\tau(r^{-2})\) and
+\(V=-2b\log r+\mathrm{const}+O_\tau(r^{-2})\).
+Using \(L+DL\) for the leading term of \(r^2W\) gives the three
+expansions of \thm{thm:A} with \(A=2+\alpha\).
+For the two derivatives of \(W\) needed in \(X\) one may instead use
+\(W=U+\tau(x+d-B)/2\), which involves no derivative of \(d\).
+
+\subsection{The steady core and its oscillation}
+Let \(q=\e^{-F}\), where
+\[
+ F''+2F'/r=\e^{-F},\qquad F(0)=F'(0)=0 .
+\]
+The integral form \(r^2F'=\int_0^r t^2\e^{-F(t)}\dd t\) yields a local
+solution by contraction and \(0<F'\le r/3\), hence global regularity.
+The pair \((q,-F)\) is a steady PE solution of central density one.
+Put \(h=rF'\), \(k=Dh\), and in \(a=\log r\) set \(j=F-2a+\log2\).
+With primes now denoting \(a\)-derivatives,
+\[
+ j''+j'+2(1-\e^{-j})=0,\qquad h=2+j',\qquad
+ \frac{\mathrm d}{\mathrm da}\bigl(\tfrac12(j')^2+2(j+\e^{-j}-1)\bigr)
+ =-(j')^2 .
+\]
+The energy has compact sublevels. Every forward limit orbit stays in
+\(j'=0\), where the only invariant point is \((j,j')=(0,0)\).
+Thus \((h,k)\to(2,0)\). The equation for \((h-2,k)\) has linear part
+\[
+ M_2=\begin{pmatrix}0&1\\-2&-1\end{pmatrix},\qquad
+ \lambda=-\tfrac12+\ii\omega,\qquad \omega=\sqrt7/2 ,
+\]
+where \(\lambda\) is the eigenvalue with positive imaginary part.
+For \(v=(1,\lambda,0)^{\mathsf T}\) there exists \(c\ne0\) such that
+\begin{equation}\label{eq:osc}
+ (h(r)-2,k(r),0)^{\mathsf T}=\Real(c r^\lambda v)+O(r^{-1})
+ \qquad(r\to\infty).
+\end{equation}
+Indeed, in real rotation coordinates the radius \(R\) never vanishes
+by uniqueness, and the quadratic remainder gives
+\((\log R)'=-1/2+O(R)\) and angle derivative \(\omega+O(R)\)
+after fixing orientation. First \(R=O(\e^{-a/3})\). Integration then
+gives a positive limit for \(\e^{a/2}R\) and a finite limit for the
+angle minus \(\omega a\). Integrating from \(a\) to infinity with the
+improved bound \(R=O(\e^{-a/2})\) gives errors \(O(\e^{-a/2})\)
+in those limits, proving \eqref{eq:osc}. In particular,
+\begin{equation}\label{eq:maximum}
+ m_*=\max_{r>0}h(r)>2,\qquad r^2 q(r)\longrightarrow 2 .
+\end{equation}
+The maximum is attained because \(h(0)=0\) and \(h\) oscillates about
+its limit.
+
+\subsection{Regular solutions with large central value}
+For the inner solution \(\II(\mu,B)\) prescribe \(U(0)=\mu^{-2}\).
+Use \(\rho=r/\mu\) and \(f(\rho)=\mu^2U(\mu\rho)\), viewing \(H,d\)
+as functions of \(\rho\). The regular equations are
+\begin{equation}\label{eq:inner}
+ \begin{aligned}
+ H(\rho)&=\rho^{-1}\int_0^\rho f(t)t^2\dd t,\\
+ d(\rho)&=\frac{\tau\mu^2}{2\rho}
+           \int_0^\rho t^2(H(t)+d(t)-2-B)\dd t,\\
+ f'(\rho)&=-\frac{H+d}{\rho}f
+             +\frac{\mu^2}{2}\bigl(\rho f-H/\rho\bigr),\qquad f(0)=1 .
+ \end{aligned}
+\end{equation}
+On a disk of radius \(\rho_0\) the linear integral operator acting on
+\(d\) has norm at most \(\tau\mu^2\rho_0^2/6\) for real parameters.
+Solve this row first for given \(f\). On a bounded ball the outputs
+\(H,d\) are \(O(\rho^2)\), and their differences are bounded by
+\(C|\rho|^2\|\delta f\|_\infty\). Integrating the last row therefore gives
+a contraction for \(\rho_0\) small. Integration along radii preserves
+even analytic functions and works for nearby complex parameters. At
+\(\mu=0\) one obtains \((f,H,p,d)=(q,h,k,0)\). Continuous dependence
+extends this convergence to every fixed core interval, uniformly for
+\(\tau,B\) in bounded sets. On each such interval the limiting density
+has a positive minimum.
+
+\section{The incoming oscillation and the exterior plane}\label{sec:matching}
+In PE the inner oscillation is matched by varying the scale and the
+limiting mass coefficient. In PP the third coordinate \(d\) requires
+one more parameter, \(B\). To use it we must show that the two exterior
+variations are independent after subtracting the interior variation,
+and that their plane differs from the oscillatory plane. We prove these
+facts separately.
+
+\subsection{Propagation of the inner oscillation}
+In logarithmic radius the constant matrix at the singular state is
+\[
+ M=\begin{pmatrix}0&1&0\\-2&-1&-2\\0&0&-1\end{pmatrix}.
+\]
+Its eigenvalues are \(\lambda,\overline\lambda,-1\).
+Let \(G(B)\) be the solution of \eqref{eq:outer} with \(Y=O(r^2)\)
+near zero. This is a branch of singular densities since \(H(0)=2\).
+For existence write \(DY=MY+F_B(r,Y)\) where
+\[
+ |F_B(r,Y)|\le C(r^2|B|+r^2|Y|+|Y|^2).
+\]
+The map \(\int_0^r \e^{M\log(r/t)}F_B(t,Y(t))\dd t/t\) is a contraction
+on a ball for \(\sup_{0<r\le r_0}r^{-2}|Y(r)|\) if \(r_0\) is small.
+Here \(\|\e^{Ma}\|\le C\e^{-a/2}\) for \(a\ge0\), and the Lipschitz
+bound for \(F_B\) is \(C(r^2+|Y_1|+|Y_2|)\). Hence \(G\) is analytic
+in \(B\) and \(|G(B)(r)|\le C|B|r^2\).
+On \(0\le\tau\le\tau_*\) we may choose \(r_0\) and all constants
+in these local bounds uniformly. We keep the third coordinate at
+\(\tau=0\), where a regular interior has \(d=0\).
+The homogeneous linearization at \(Y=B=0\)
+has a solution
+\[
+ J(r)=r^\lambda(v+O(r^2)).
+\]
+Indeed, insertion of a power series in \(r^2\) requires at step \(j\ge1\)
+the inverse of \((\lambda+2j)I-M\), of norm \(O(1/j)\). The series converges locally uniformly with continuous dependence
+on \(\tau\), since each step multiplies by a matrix of norm
+\(O_{\tau_*}(1/j)\). The real columns \(\Real J,\Imag J\)
+remain independent by ODE uniqueness.
+Let \(E\) be their span at \(r_0\).
+
+\begin{lemma}\label{lem:incoming}
+Put \(\theta=-\omega\log\mu\). Uniformly for \(0\le\tau\le\tau_*\)
+and \(|B|\le C_0\sqrt\mu\) with fixed \(C_0\),
+\begin{equation}\label{eq:incoming}
+ \II(\mu,B)-G(B)=\sqrt\mu\,\Real\bigl(c\e^{\ii\theta}J(r_0)\bigr)
+               +o(\sqrt\mu)
+ \quad\text{at }r_0 .
+\end{equation}
+The remainder remains \(o(\sqrt\mu)\) after applying
+\(\mu\partial_\mu\) at fixed \(B\), and its \(B\)-derivative is \(o(1)\).
+For \(|B|\le B_0\) with \(B_0\) small the left side is \(O(\sqrt\mu)\).
+\end{lemma}
+\begin{proof}
+Take \(r_i=\mu R\), with \(R\) fixed and large. By
+\eqref{eq:osc} and \eqref{eq:inner}, the difference \(Z=\II-G\) satisfies
+\[
+ Z(r_i)=\Real(cR^\lambda v)+O(R^{-1})+o_{\mu\to0,R}(1).
+\]
+The propagator \(Q(r,a)\) of the linearization at zero has norm at most
+\(C(a/r)^{1/2}\) for \(a\le r\le r_0\). After factoring out
+\((a/r)^{1/2}\), variation of constants and Gronwall's inequality cost
+only the integral of \(Cr^2\) in logarithmic radius. The additional
+terms in the difference equation are bounded by
+\(C(|B|r^2|Z|+|Z|^2)\). Thus for
+\(N(r)=\sup_{r_i\le a\le r}(a/r_i)^{1/2}|Z(a)|\),
+\[
+ N(r)\le C|Z(r_i)|+C|B|N(r)+C N(r)^2,
+\]
+where \(\int_{r_i}^{r_0}(r_i/a)^{1/2}\dd a/a\le2\).
+Choose \(B_0\) small enough to absorb the linear term.
+Continuity keeps \(N(r)\le C'R^{-1/2}\) and extends the solution
+to \(r_0\) for sufficiently small \(\mu\).
+
+Replace the leading initial vector by
+\(\Real(c\mu^{-\lambda}J(r_i))\) at cost \(O(R^{-1/2}r_i^2)\).
+It then propagates exactly. The initial remainder and the nonlinear
+integral at \(r_0\), divided by \(\sqrt\mu\), are bounded by
+\[
+ C_{r_0}\sqrt R\bigl(R^{-1}+o_{\mu\to0,R}(1)
+            +R^{-1/2}r_i^2+|B|R^{-1/2}\bigr).
+\]
+Let \(\mu\to0\) first and then \(R\to\infty\). Keeping one large
+\(R\) fixed instead gives the asserted \(O(\sqrt\mu)\) bound for
+\(|B|\le B_0\).
+
+For the scale derivative it matters that the starting radius moves.
+Write \(Z_\mu^\circ=\mu\partial_\mu Z\) with \(r,B\) held fixed.
+The chain rule at \(r_i\) reads
+\[
+ Z_\mu^\circ(r_i)=\mu\frac{\mathrm d}{\mathrm d\mu}Z(\mu R;\mu,B)
+                              -DZ(r_i;\mu,B).
+\]
+The logarithmic derivative along that curve is \(o_{\mu\to0,R}(1)\), by analytic
+core dependence at fixed \(R\) and \(DG=O(|B|r_i^2)\).
+Applying the core ODE to \eqref{eq:osc} therefore gives
+\[
+ Z_\mu^\circ(r_i)=-\Real(\lambda cR^\lambda v)
+                 +O(R^{-1})+o_{\mu\to0,R}(1).
+\]
+The variational equation differs from the equation for \(Q\) by a
+matrix bounded by \(C(|B|r^2+|Z|)\). Its integral in logarithmic
+radius is \(O(|B|+R^{-1/2})\). Variation of constants thus gives the
+same weighted bound for \(Z_\mu^\circ\) and the same remainder estimate
+at \(r_0\), with \(c\) replaced by \(-\lambda c\).
+For \(\partial_B Z\) the initial value is bounded at fixed \(R\).
+The additional forcing is \(O(r^2|Z|)\), since the explicit \(B\)
+term cancels on subtraction and \(G_B=O(r^2)\). The propagator bound
+gives \(\partial_B Z(r_0)=O_R(\sqrt\mu)\). All compact-interval
+estimates are uniform in \(\tau\) by the integral equations.
+\end{proof}
+
+\subsection{Independence of the exterior directions}
+At \(r_0\) write \(A_1=\OO_\alpha(0,0)\) and
+\(A_2=\OO_B(0,0)-G_B(0)\). We claim
+\begin{equation}\label{eq:rank}
+ \dim\Span(A_1,A_2)=2,\qquad A_2\notin E .
+\end{equation}
+Here and in the adjoint argument we fix \(\tau>0\).
+For the first claim adjoin the constant coordinate \(B\). In \(z\) the
+linearization for \(Y_4=(x,p,d,B)^{\mathsf T}\) reads
+\begin{equation}\label{eq:matrix}
+ \begin{gathered}
+ Y_4'=(A+C/z)Y_4,\\
+ A=\begin{pmatrix}0&0&0&0\\0&1&0&0\\\tau&0&\tau&-\tau\\0&0&0&0\end{pmatrix},
+ \qquad C=\begin{pmatrix}0&1/2&0&0\\-1&-1/2&-1&0\\0&0&-1/2&0\\0&0&0&0\end{pmatrix}.
+ \end{gathered}
+\end{equation}
+Throughout this argument the differentiated columns are taken at zero
+parameters. The column \((G_B,1)\) is entire in \(z\). Its coefficients
+\(y_j\) satisfy
+\[
+ y_0=(0,0,0,1)^{\mathsf T},\qquad
+ (jI-C)y_j=Ay_{j-1}\quad(j\ge1),\qquad
+ y_1=(\tau/6,\tau/3,-2\tau/3,0)^{\mathsf T}.
+\]
+The inverses are \(O(1/j)\) and the series agrees locally with the
+regular column by uniqueness.
+
+This entire column is unbounded on the positive ray. Otherwise, continue
+it from \(R>0\) along either semicircle \(z=R\e^{\pm\ii\theta}\),
+\(0\le\theta\le\pi\). In the coordinates obtained by replacing \(d\)
+by \(x+d-B\), the matrix \(A\) is diagonal with entries \(0,1,\tau,0\),
+also when \(\tau=1\). The real part decreases along either arc, so
+\(\|\e^{A(z-z')}\|\le C_\tau\) whenever \(z'\) precedes \(z\).
+Variation of constants and Gronwall's inequality give a bound independent
+of \(R\) since \(\int|\dd z|/|z|=\pi\). Liouville's theorem would force
+\(y_1=0\). Now \(A_1\ne0\) because the first component of its continuation
+tends to one. If \(A_2=lA_1\), uniqueness at \(r_0\) would give
+\((G_B,1)=(\OO_B,1)-l(\OO_\alpha,0)\) along the ray. Both exterior
+columns are bounded there. This contradiction proves independence.
+
+\subsection{An adjoint row of fixed sign}
+For the second claim in \eqref{eq:rank} we construct a functional
+annihilating \(E\) but positive on \(A_2\). Take the adjoint row
+\(\psi=\sqrt z\,(a,j,c_1,e)\) of \eqref{eq:matrix}, so
+\[
+ \begin{aligned}
+ a'&=-a/(2z)+j/z-\tau c_1,&
+ j'&=-a/(2z)-j,\\
+ c_1'&=j/z-\tau c_1,&
+ (\sqrt z\,e)'&=\tau\sqrt z\,c_1 .
+ \end{aligned}
+\]
+Prescribe \((a,j,c_1,e)(0)=(0,0,1,0)\). The regular series exists
+as above because the indicial matrix \(-C^{\mathsf T}-I/2\) has no
+positive integer eigenvalue. Its first-order coefficients are
+\((-\tau/2,\tau/4,-3\tau/4,2\tau/3)\). Define
+\[
+ F_1(z)=\frac1{2\sqrt z}\int_0^z\frac{c_1(t)}{\sqrt t}\dd t.
+\]
+Subtraction gives \(a=c_1-F_1=2zF_1'\) and \(j'=-F_1'-j\).
+We show \(a<0\) and \(0<c_1\le F_1\le1\) on the whole positive axis.
+Initially \(a<0\). While this holds, \(j>0\), so \(c_1'\ge-\tau c_1\)
+and \(c_1>0\). For \(0<t<z\),
+\[
+ c_1(t)-c_1(z)\le(1-\e^{-\tau(z-t)})c_1(t)
+                       \le\tau(z-t)c_1(t).
+\]
+Averaging gives \(0<F_1-c_1\le\tau z F_1\). Since \(\sqrt t F_1(t)\)
+is increasing,
+\[
+ j(z)=\int_0^z \e^{t-z}(-F_1'(t))\dd t
+     <\frac\tau2\int_0^z F_1(t)\dd t\le \tau z F_1(z).
+\]
+Strictness persists at a putative first return to \(a=0\), by the strict
+exponential weight on the preceding interval. There
+\(a'=j/z-\tau F_1<0\), a contradiction. In particular \(F_1\) decreases
+from one, and \(j\le1\) by its integral formula.
+
+Pairing with a solution column gives a constant. It vanishes on
+\((J,0)\) and \((G_B,1)\) by the limit at zero, since
+\(\sqrt z\,r^{-1/2}\to0\). Write \(P_\psi\) for the functional given
+by the first three slots of this row at the matching point. At infinity
+the two outer columns have errors \(O(z^{-1})\) in the first three
+slots and exact last slots. Hence
+\[
+ P_\psi A_1=-\lim_{z\to\infty}\sqrt z\,F_1(z),\qquad
+ P_\psi A_2=\lim_{z\to\infty}\sqrt z\,(c_1+e)(z).
+\]
+Indeed the limiting columns are \((1,0,-1,0)^{\mathsf T}\) and
+\((0,0,1,1)^{\mathsf T}\) before subtracting the regular column.
+Both limits on the right exist and are finite by constant pairing
+and boundedness of \(a,j,c_1\). The functions defining these limits satisfy
+\[
+ (\sqrt z\,F_1)'=\frac{c_1}{2\sqrt z},\qquad
+ \big(\sqrt z\,(c_1+e-F_1)\big)'=\frac{j}{\sqrt z}.
+\]
+Both primitives start at zero and increase strictly. Thus
+\(0<-P_\psi A_1<P_\psi A_2\), proving \eqref{eq:rank} and giving
+\begin{equation}\label{eq:slope}
+  \gamma_\tau=-\frac{P_\psi A_1}{P_\psi A_2}\in(0,1).
+\end{equation}
+This is the slope \(B/\alpha\) on the line
+\(\alpha A_1+B A_2\in E\).
+
+\section{Matching uniformly down to the elliptic limit}\label{sec:limit}
+A small change in the signal tail can have a large effect at a fixed radius as \(\tau\downarrow0\). We resolve this
+singularity before choosing the phase of the core. This will let us
+use the same families for the existence theorem and for the dynamical
+construction of \thm{thm:C}.
+
+\subsection{The signal coordinate at infinity}
+For the PP exterior use the substitution \(B=\alpha+\sqrt\tau\,m\).
+The signal row of \eqref{eq:fixed} becomes
+\begin{equation}\label{eq:singular}
+ \begin{aligned}
+ d(z)&=\sqrt\tau\,m J_\tau(z)
+  +\tau\int_0^\infty\e^{-\tau h}\sqrt{1+h/z}\,
+                          (\alpha-x(z+h))\dd h,\\
+ J_\tau(z)&=\int_0^\infty\e^{-t}\sqrt{1+t/(\tau z)}\dd t .
+ \end{aligned}
+\end{equation}
+The reason for the square root is the identity
+\[
+ \sqrt\tau\, J_\tau(z)
+ =\sqrt\tau+\frac{\sqrt\pi}{2\sqrt z}\e^{\tau z}\erfc(\sqrt{\tau z}),
+ \qquad \erfc(a)=\frac2{\sqrt\pi}\int_a^\infty\e^{-v^2}\dd v,
+\]
+obtained by integration by parts. This coefficient is bounded by
+\(\sqrt\tau+\sqrt\pi/(2\sqrt z)\) and tends locally uniformly to
+\(\sqrt\pi/(2\sqrt z)\). Since \(|\alpha-x(a)|\le\|p\|_*/(2a)\),
+the integral remainder is bounded by
+\[
+ \frac{\|p\|_*}{2}\min\{z^{-1},\sqrt{\pi\tau/z}\}.
+\]
+The second bound follows by replacing \((z+h)^{-1/2}\) by \(h^{-1/2}\).
+Both estimates hold for differences in \(p\). Thus the contraction in
+\eqref{eq:fixed} is uniform for \(0<\tau\le\tau_*\) with a common \(Z\)
+and a common neighborhood of \((\alpha,m)=0\).
+
+The fixed points converge locally uniformly to the problem with
+\(d=\sqrt\pi\,m/(2\sqrt z)\). To see this, iterate from zero. Each
+iterate converges by dominated convergence, using the uniform
+\(O(1/z)\) tail in the integral defining \(x\). The contraction bounds
+the error uniformly in the number of remaining iterations. This works
+along every converging parameter sequence, and continuation to \(r_0\)
+is regular. At \(\tau=0\) the interior has \(d=0\) for every \(m\).
+The third component of the limiting inner minus outer mismatch at
+\(r_0\) is therefore \(-\sqrt\pi\,m/r_0\). At \(m=0\) the other
+two components are exactly the PE equations.
+
+These arguments work throughout a complex neighborhood of
+\((\alpha,m)=0\). In particular the exterior values at \(r_0\) and
+their first two parameter derivatives are continuous jointly with
+\(\tau\) down to zero by Cauchy's formula on smaller polydisks.
+At positive \(\tau\) the same continuity follows from the shifted
+integrals and finite-interval dependence.
+
+\subsection{A simple match in each half-turn}
+Let \(C_1,C_2\) be the derivative columns at zero of
+\(\OO-G\) in \((\alpha,m)\), where \(B=\alpha+\sqrt\tau\,m\).
+For positive \(\tau\) they are \(A_1+A_2,\sqrt\tau A_2\).
+At \(\tau=0\) the first is the nonzero PE exterior column in
+\(d=0\), and the second has third component \(\sqrt\pi/r_0\).
+The oscillatory plane there is \(d=0\).
+Consequently on the whole compact parameter interval the columns
+are independent and their plane differs from \(E\).
+
+\begin{proposition}[Uniform continuation]\label{prop:continue}
+For some fixed \(\delta>0\), all matches with
+\(|\alpha|+|m|\le\delta\) and sufficiently small \(\mu\) are simple
+and belong to continuous branches. Within this box there is a continuous phase
+\(\theta_0(\tau)\) giving exactly one match in each interval
+\[
+ |-\omega\log\mu-\theta_0(\tau)-n\pi|<\pi/2
+\]
+for all sufficiently large \(n\), uniformly for \(0\le\tau\le\tau_*\).
+There are no matches at the endpoints. For each such \(n\) the sources
+are continuous into \(X^2\), with limit \((P_n,P_n)\) at \(\tau=0\).
+Writing \(\mu_n=U_n(0)^{-1/2}\), we have uniformly in \(\tau\)
+\begin{equation}\label{eq:weighted}
+ \sup_{r>0}r^2\left|U_n(r)-\mu_n^{-2}q(r/\mu_n)\right|\longrightarrow0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By compactness the least singular value of \((C_1,C_2)\) is
+bounded below by a positive constant. Taylor's formula gives \(|\OO-G|\ge c_0(|\alpha|+|m|)\) in a fixed small
+box. At a match \(\OO-G=\II-G\), which is \(O(\sqrt\mu)\) there by
+\lem{lem:incoming}. Hence every such match lies in a bounded set of
+the variables \((l,k)=(\alpha,m)/\sqrt\mu\).
+Set \(\mu=\exp(-(n\pi+\vartheta)/\omega)\). On bounded boxes in
+\((\vartheta,l,k)\), the mismatch \((\II-\OO)/\sqrt\mu\) equals
+\begin{equation}\label{eq:phase}
+ (-1)^n\Real(c\e^{\ii\vartheta}J(r_0))-lC_1-kC_2+o(1)
+\end{equation}
+in \(C^1\), uniformly in \(\tau\). In the chain rule the derivative
+in \(B\) of the incoming remainder is multiplied by \(O(\sqrt\mu)\)
+before division. The other derivative is controlled by
+\(\mu\partial_\mu\) in \lem{lem:incoming}.
+
+Take the scalar product of the leading expression with \(C_1\times C_2\).
+Up to sign this is a sinusoid whose amplitude is bounded away from zero,
+since the two planes differ. A continuous choice of one zero
+\(\theta_0(\tau)\) exists by lifting the argument of the nonvanishing
+complex coefficient along the interval. The remaining two coordinates
+are then unique and have the form \((-1)^n(l_*,k_*)\) with
+\(l_*,k_*\) continuous in \(\tau\). The phase derivative is transverse
+to the columns, so the three-dimensional Jacobian is uniformly
+invertible at these zeros. In a small fixed ball about each zero,
+subtract the exact map multiplied by this inverse from the identity.
+For large \(n\) the result maps the ball into itself with derivative
+of norm at most \(1/2\). This proves existence, simplicity, uniqueness
+there and continuous dependence on \(\tau\). On the rest of the
+closed half-turn with the bounded coefficient box, the leading map
+is bounded away from zero by compactness, separately for each parity.
+This proves the asserted local enumeration.
+
+The solutions join smoothly by ODE uniqueness. On \(0\le r\le\mu R\)
+positivity follows from \eqref{eq:inner} for fixed large \(R\).
+On \([\mu R,r_0]\) the propagation estimate and
+\(|G(B)(r)|\le C|B|r^2\) give \(H+p>1\). On \([r_0,\infty)\)
+use the uniform contraction and continuous dependence on the remaining
+compact interval. Integrating \(V'=-L/r\) produces a smooth potential
+at zero. These three regions also give \eqref{eq:weighted}.
+On the first, multiply core convergence by \(\rho^2\le R^2\).
+On the second, both weighted densities differ from \(2\) by at most
+\(O(R^{-1/2})+o_n(1)\), by propagation and \eqref{eq:osc}. On the
+last they converge uniformly to \(2\), by \eqref{eq:fixed} and
+\eqref{eq:maximum}. Let \(n\to\infty\) before \(R\to\infty\).
+
+For fixed \(n\) we verify strong continuity of the sources, including
+the region \(z\) of order \(1/\tau\). On compact sets use \eqref{eq:inner} and
+ODE dependence with the limiting \(\mu>0\) fixed. On \(z\ge Z\),
+\(x,d\) are uniformly bounded, \(p=O(1/z)\), and
+\[
+ W=U+\tfrac\tau2(x+d-B),\qquad \tau|x+d-B|\le C/z.
+\]
+For the last estimate write \(x+d-B=(x-\alpha)+
+\sqrt\tau\,m(J_\tau-1)\) plus the integral remainder and use
+\(\sqrt{1+l}-1\le l/2\).
+Equation \eqref{eq:outer} first gives \(p_z,d_z=O(z^{-1})\) and
+\(x_z,x_{zz}=O(z^{-2})\). Differentiation of the shifted integral
+for \(p\) gives \(p_z=O(z^{-2})\), and then
+\(p_{zz}=O(z^{-2})\) by \eqref{eq:outer}. Moreover,
+\[
+ |d_{zz}|\le C z^{-2},\qquad \tau|d_z|\le C z^{-2}.
+\]
+For the first bound differentiate \eqref{eq:singular} at fixed \(h\).
+A derivative of order \(j\le2\) of \(\sqrt{1+h/z}\) costs at most
+\(C_jz^{-j}\) times that factor, and
+\(\sqrt{1+h/z}\,(z+h)^{-2}\le z^{-2}\).
+For the second bound use \(|\partial_z\sqrt{1+h/z}|\le h/(2z^2)\)
+and \(\tau^2\int_0^\infty h\e^{-\tau h}\dd h=1\) for the differentiated
+kernel. The differentiated \(x\) term satisfies the preceding bound
+with \((z+h)^{-2}\). Since
+\(\partial_r^2=z\partial_z^2+\tfrac12\partial_z\), these estimates give
+a common \(O(r^{-2})\) majorant for both sources and their spatial
+derivatives through order two. It is square integrable at infinity.
+Dominated convergence proves continuity. At \(\tau=0\) the third matching
+condition forces \(m=0\), so the limiting sources coincide.
+\end{proof}
+
+\begin{proof}[Proof of \thm{thm:A}]
+The expansions follow from \secnum{sec:radial}, with \(A=2+\alpha\)
+and \(2b=2+B\). By \prop{prop:continue},
+\[
+ -\omega\log\mu_n=n\pi+\theta_0(\tau)+o(1),\qquad
+ \frac{(\alpha_n,m_n)}{\sqrt{\mu_n}}=(-1)^n(l_*,k_*)+o(1)
+\]
+uniformly on the interval. The central density ratio thus tends to
+\(\exp(2\pi/\omega)\). For \(\tau>0\), \(C_2\notin E\) by
+\eqref{eq:rank}, and at zero its third component is nonzero.
+The oscillatory vector never vanishes, so \(l_*\ne0\) everywhere.
+Reverse the parity if necessary to make \(l_*>0\).
+This proves alternation, and \eqref{eq:slope} gives the limiting ratio
+of the two tail deviations since \(B=\alpha+\sqrt\tau\,m\).
+Both tail coefficients are positive after discarding finitely many
+indices.
+\end{proof}
+
+\section{The flow and the fast signal}\label{sec:flow}
+A heat semigroup with increasing diffusivity converges strongly to zero
+at fixed positive time on \(X\). Its norm is still one, as is seen by
+concentrating Fourier support near the origin. We will compare the
+coupled and scalar flows with this free evolution retained in the
+second component. Only the signal \emph{field} in the density flux
+needs to be small.
+
+\subsection{A change of source variables}
+For now let \(\kappa=1/\tau\ge2\). Set
+\[
+ a=\frac{\kappa}{\kappa-1},\qquad Z=w-au,\qquad
+ \B(f,g)=-\nabla\cdot(fKg).
+\]
+Reuse \(u,w\) for the rescaled sources \(s(u,w)(t,x_*+\sqrt s\,y)\).
+Applying \(-\Delta\) to the signal equation gives
+\(w_\sigma=\kappa\Delta(w-u)-D_0w\) in these variables. Since
+\(\kappa(a-1)=a\), the mixed second derivative cancels and
+\begin{equation}\label{eq:shear}
+ \begin{aligned}
+ u_\sigma&=(\Delta-D_0)u+\B(u,au+Z),\\
+ Z_\sigma&=(\kappa\Delta-D_0)Z-a\B(u,au+Z).
+ \end{aligned}
+\end{equation}
+The physical system has the same form with \(D_0\) omitted.
+For compact smooth \(v_0\) the heat formula for
+\(v_t=\kappa(\Delta v+u)\) yields \(-\Delta v=w\) by uniqueness,
+and \(K(-\Delta v_0)=\nabla v_0\). More generally,
+\(K\Delta=-\nabla\) shows that \(Kw\) satisfies the gradient equation.
+It is curl-free with divergence \(-w\), so integration gives a
+potential whose residual in the signal equation depends only on time.
+A scalar function of time removes that residual.
+
+For \(\nu>0\) set \(S_\nu(t)=\e^{t(\nu\Delta-D_0)}\). Direct dilation
+of the heat kernel gives
+\begin{equation}\label{eq:free}
+ \begin{aligned}
+ S_\nu(t)f(y)&=\e^{-t}(\e^{\nu(1-\e^{-t})\Delta}f)(\e^{-t/2}y),\\
+ \|S_\nu(t)\|_{X\to X}&\le\e^{-t/4},\qquad
+ \|S_\nu(t)\diver F\|_X\le C_L(\nu t)^{-1/2}\|F\|_X
+                  \quad(0<t\le L).
+ \end{aligned}
+\end{equation}
+Dilation costs \(\e^{3t/4}\) in \(L^2\), and each derivative improves
+the estimate. In physical time replace \(S_\nu(t)\) by
+\(\e^{\nu t\Delta}\) and \(\e^{-t/4}\) by one.
+Splitting the Fourier integral at frequency one gives
+\(\|Kg\|_\infty+\|\nabla Kg\|_X\le C\|g\|_X\). Consequently
+\begin{equation}\label{eq:field}
+ \begin{aligned}
+ \|fKg\|_X&\le C\|f\|_X\|g\|_X,\\
+ \|fKS_\kappa(t)g\|_X&\le C_L(\kappa t)^{-1/4}\|f\|_X\|g\|_X
+                                       \qquad(0<t\le L).
+ \end{aligned}
+\end{equation}
+The first bound follows by the product rule. For the second use
+\(\langle\xi\rangle=(1+|\xi|^2)^{1/2}\) and
+\(\langle\xi+\zeta\rangle^2\le2\langle\xi\rangle^2\langle\zeta\rangle^2\).
+The convolution estimate costs the multiplier norm
+\(\|\langle\xi\rangle^2\widehat{KS_\kappa(t)g}\|_1\).
+Undoing the dilation and applying Cauchy--Schwarz bounds this by
+\[
+ C_L\|g\|_X\big\||\xi|^{-1}\e^{-\kappa(1-\e^{-t})|\xi|^2}\big\|_2
+   \le C_L'(\kappa t)^{-1/4}\|g\|_X .
+\]
+In dimension three the squared integral is a constant times
+\(\int_0^\infty\e^{-2\kappa(1-\e^{-t})r^2}\dd r\), finite at the origin.
+
+\subsection{Comparison on bounded time intervals}
+\begin{proposition}\label{prop:flow}
+Let \(F_t\) be the PE flow and \(\Phi_t^\tau\) the flow of
+\eqref{eq:shear}. Suppose a family of PE trajectories is bounded in \(X\)
+on \([0,L]\), and \(Z_0\) ranges over a bounded set of \(X\).
+For all sufficiently large \(\kappa\), the coupled flow exists there
+on a fixed neighborhood of these data and
+\begin{equation}\label{eq:comparison}
+ \sup_{0\le t\le L}
+ \big\|\Phi_t^\tau-\big[(u_0,Z_0)\mapsto(F_t(u_0),S_\kappa(t)Z_0)\big]
+                        \big\|_{C^1}\le C_L\kappa^{-1/4}.
+\end{equation}
+The norm includes the values and the Fréchet derivatives in the data.
+Second derivatives are uniformly bounded on a smaller neighborhood.
+The assertion also holds for physical time with the free heat operators.
+The constants may depend on the trajectory and data bounds.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:free}--\eqref{eq:field} the bilinear Duhamel map on
+\(C([0,l],X^2)\) has norm at most \(C_L\sqrt l\). Contraction gives
+local existence, continuation while the norm stays bounded, and analytic
+dependence on a complex ball of data. The same argument applies to PE.
+Finitely many restarts keep the PE trajectories bounded on a fixed
+complex neighborhood up to \(L\).
+
+On an interval where the PP solution is bounded by \(M\),
+\[
+ \|Z(t)-S_\kappa(t)Z_0\|_X\le C_L M^2\kappa^{-1/2}.
+\]
+Subtract the scalar density equation. The factor \(a-1\) gives an
+error \(O_{M,L}(\kappa^{-1})\), the driven signal gives
+\(O_{M,L}(\kappa^{-1/2})\), and the free signal contributes at most
+\[
+ C_{M,L}\kappa^{-1/4}\int_0^t(t-r)^{-1/2}r^{-1/4}\dd r
+ \le C'_{M,L}\kappa^{-1/4}.
+\]
+The remaining error is the density difference convolved with
+\(C_{M,L}t^{-1/2}\). Iterating once gives the usual Gronwall inequality
+because \(t^{-1/2}*t^{-1/2}=\pi\) on the positive half-line.
+Choose \(M\) larger than twice the comparison bound and then
+\(\kappa\) large. Continuity closes the estimate on the entire interval,
+also on the complex neighborhood. Cauchy estimates on smaller balls
+give the asserted derivative bounds. The physical-time proof is identical
+with the replacements in \eqref{eq:free}.
+\end{proof}
+
+\subsection{Regularity at positive times}
+On bounded intervals separated from zero the flows gain arbitrarily
+many spatial derivatives. For \(m\ge2\) the first bound in
+\eqref{eq:field} holds in \(H^m\), by the weighted Fourier \(L^1\)
+estimate at low field frequencies and the \(H^m\) algebra at high
+frequencies. Restart slightly earlier and gain half a derivative at a
+time with integrable kernel \(C_L(1+t^{-3/4})\) for the divergence
+term. Iteration gives bounds uniform for \(\kappa\ge2\) from a common
+\(X^2\) bound. For a stationary pair \eqref{eq:shear} now gives
+\(y\cdot\nabla(u,Z)\in H^k\) for every \(k\) at each fixed \(\kappa\).
+We will differentiate the symmetries only at fixed \(\kappa\).
+
+\section{The fundamental profile and its spectrum}\label{sec:fund}
+\subsection{The elliptic input and a stationary point}
+The explicit density \(P\) satisfies \eqref{eq:radial} in PE with
+\(H=L=4r^2/(2+r^2)\). We use the following result of Li and
+Zhou~\cite[Proposition 2.16 and (2.69)]{LZ} with \(k=2\).
+On \(X\) the semigroup generated by
+\[
+ \Delta-D_0+\B(P,\cdot)+\B(\cdot,P)
+\]
+has the eigenvectors \((2+y\cdot\nabla)P\) and \(\partial_jP\),
+\(1\le j\le3\), with respective exponents \(1\) and \(1/2\).
+On an invariant complement it is bounded by \(C\e^{-\gamma t}\)
+for some \(\gamma>0\). Their generator is \(-\mathcal L\), with
+\(\nabla\Delta^{-1}=-K\) and \(\Lambda=2D_0\). The semigroup agrees
+with \(DF_t(P)\) by the linear Duhamel equation, first on the generator
+domain and then by density and uniqueness.
+
+Put \(A_0=DF_1(P)\), \(D_\kappa=\operatorname{diag}(A_0,S_\kappa(1))\)
+and \(q_0=(P,0)\) in the sheared variables. The comparison map in
+\eqref{eq:comparison} fixes \(q_0\). The inverse of \(I-D_\kappa\)
+is uniformly bounded. Indeed the powers on the PE complement are
+summable, the two geometric multipliers are \(\e,\e^{1/2}\), and
+\(\|S_\kappa(1)\|\le\e^{-1/4}\). On a fixed small closed ball at \(q_0\)
+use the map
+\[
+ q\longmapsto q-(I-D_\kappa)^{-1}\bigl(q-\Phi_1^\tau(q)\bigr).
+\]
+By \prop{prop:flow} the derivative has norm below \(1/2\) after choosing
+the radius small and \(\kappa\) large. The center moves by at most
+\(C\kappa^{-1/4}\), so the map contracts the ball into itself.
+The unique fixed point \(q_\tau\) satisfies
+\(\|q_\tau-q_0\|_{X^2}=O(\kappa^{-1/4})\).
+
+The entire orbit for \(0\le t\le1\) stays in the ball by
+\eqref{eq:comparison}. Every point on it is fixed by the time-one map,
+by autonomy and continuation along the periodic orbit. Uniqueness
+therefore makes the orbit stationary. Conversely a distributional \(X^2\)
+stationary pair satisfies the mild equation. Test the stationary equations
+against the free adjoint evolution of a smooth test function and integrate
+in time, using \eqref{eq:free} for the divergence term. Thus uniqueness
+includes all stationary pairs in the ball. The shear and its inverse are
+uniformly bounded and \(a\to1\), so this gives uniqueness in a fixed
+neighborhood of \((P,P)\) in the original variables. Denote the pair
+there by \((U_\tau,W_\tau)\). Rotation invariance implies radiality.
+
+\subsection{Positivity and the precise tail}
+Write \(U=U_\tau,\ W=W_\tau\). Uniform convergence to \(P\) gives
+\(U>0\) on a fixed large ball and \(W<1/2\) outside it for small
+\(\tau\). Both sources vanish at infinity by Sobolev embedding.
+A negative minimum would contradict
+\[
+ \Delta U-(y/2+KW)\cdot\nabla U+(W-1)U=0 .
+\]
+Radial ODE uniqueness gives strict positivity away from zero.
+With \(\nabla V=KW\) we have
+\(\Delta(y\cdot\nabla V)=-2W-y\cdot\nabla W\).
+The stationary source equation for \(W\) thus gives
+\(\Delta(U-W-\tau y\cdot\nabla V/2)=0\). The smooth radial
+harmonic function is constant, say \(\tau b\), proving the signal
+equation in \eqref{eq:ansatz}.
+
+The first part of the proof of \thm{thm:E}, through the two bounds
+on \(M'/M\), uses only the density equation, positivity and boundedness
+of \(U,\nabla V\). Applied here it gives \(U=A/r^2+O(r^{-3})\) with
+\(A>0\). We record the signal identity here for both applications.
+Let \(I(r)=-r^2V'(r)=\int_0^r W(t)t^2\dd t\). Then
+\(I'-\tau rI/2=r^2(U-\tau b)\). Polynomial growth excludes the
+growing solution and yields
+\begin{equation}\label{eq:signal}
+ I(r)=\e^{\tau r^2/4}\int_r^\infty
+                \e^{-\tau t^2/4}t^2(\tau b-U(t))\dd t .
+\end{equation}
+The condition \(I(0)=0\) gives \(b>0\). At infinity, integration by parts
+in the constant term and boundedness of \(t^2U(t)\) give
+\(I=2br+O_\tau(r^{-1})\). Thus \(V'=O_\tau(r^{-1})\) and
+\(W=U-\tau b+\tau I/(2r)=O_\tau(r^{-2})\).
+In the notation of \eqref{eq:means}, \(\beta=V'\) now satisfies
+\(\sup_{t\ge r}|\beta(t)|=O_\tau(r^{-1})\). Only the field on
+\([r,\infty)\) enters that formula and its running-maximum argument.
+The upper and lower
+moment estimates in \secnum{sec:mean} therefore give
+\(rM'/M=1+O_\tau(r^{-2})\). Integrating the logarithmic derivative
+of \(M/r\) yields \(M/r=A+O_\tau(r^{-2})\) and hence
+\(U=M'/r^2=A/r^2+O_\tau(r^{-4})\). Substituting in
+\eqref{eq:signal} and using
+\(\e^{\tau r^2/4}\int_r^\infty\e^{-\tau t^2/4}\dd t
+=2/(\tau r)+O_\tau(r^{-3})\) yields
+\[
+ I=2br+\frac{4b-2A}{\tau r}+O_\tau(r^{-3}),\qquad
+ W=2b/r^2+O_\tau(r^{-4}).
+\]
+
+\subsection{Spectral separation}\label{sec:spectral}
+Let \(M_\tau=D\Phi_1^\tau(q_\tau)\) on the complexified space.
+By \eqref{eq:comparison} and the second derivative bound,
+\(\|M_\tau-D_\kappa\|\to0\). Fix
+\(\max(\e^{-\gamma},\e^{-1/4})<\rho<1\).
+Outside \(|\zeta|<\rho\) and two small disjoint disks about
+\(\e,\e^{1/2}\), the resolvents of \(D_\kappa\) are uniformly bounded
+by the PE splitting and the geometric series for the free signal.
+The resolvent identity gives the same exclusion for \(M_\tau\).
+The two Riesz projections converge in norm to the corresponding PE
+projections extended by zero on the signal, so their ranks are one and
+three. The contour \(|\zeta|=\rho\) bounds the remaining powers by
+\(C\rho^n\).
+
+To identify the multipliers exactly, express a shrinker with final time
+\(1+\delta\) and center \(\xi\) in coordinates based at \((1,0)\).
+Writing \(Q=(U_\tau,W_\tau)\), the two sources in these coordinates are
+\[
+ \frac1{1+\delta\e^\sigma}\,
+ Q\left(\frac{y-\e^{\sigma/2}\xi}{\sqrt{1+\delta\e^\sigma}}\right).
+\]
+Differentiation at \((\delta,\xi)=(0,0)\) is justified in \(X^2\)
+by the regularity in \secnum{sec:flow}. It gives, up to constant factors,
+\((2+y\cdot\nabla)Q,\ \partial_j Q\) with multipliers
+\(\e^\sigma,\e^{\sigma/2}\). They are independent by radiality,
+positivity at zero and decay. After the shear they exhaust the two
+Riesz ranges, proving semisimplicity. The variational semigroup commutes
+with the projections and is uniformly bounded up to time one by
+\eqref{eq:comparison}. Interpolating between integers gives uniform
+exponential decay on the complement. Its Laplace resolvent excludes
+generator spectrum to the right of a fixed negative line. This proves
+the spectral assertion of \thm{thm:B} directly in continuous time.
+
+\section{A stable graph and the physical parameters}\label{sec:graph}
+For higher profiles we may have no information about eigenvalues
+on the unit circle. We give a graph argument that needs only a
+spectral separation by a circle of radius less than one.
+
+\begin{lemma}\label{lem:graph}
+Let a \(C^2\) map on a neighborhood of zero in a Banach space fix zero
+and have derivative \(M\) there. Suppose it has a bounded linear splitting
+for \(M\) with invariant subspaces \(E_s,E_u\), projections
+\(\Pi_s,\Pi_u\), and \(E_u\) finite dimensional. Write \(M_s,M_u\)
+for the restrictions, with \(M_u\) invertible. Assume
+\[
+ \|M_s^n\|\le C a_0^n,\qquad
+ \|M_u^{-n}\|\le C b_0^{-n},\qquad
+ 0<a_0<\theta<\min(1,b_0),\qquad n\ge0 .
+\]
+The initial points of small forward orbits decaying at rate
+\(\theta^n\) form locally a \(C^2\) graph
+\(\Pi_u X_0=\Gamma(\Pi_s X_0)\) with \(\Gamma(0)=D\Gamma(0)=0\).
+The size and second derivative bounds can be chosen uniformly for
+common bounds on the projections, powers, spectral gaps and second
+derivatives in a fixed ball.
+\end{lemma}
+\begin{proof}
+Write the map as \(MX+N(X)\). Given \(s_0\in E_s\), on sequences of
+norm \(\sup_{n\ge0}\theta^{-n}\|X_n\|\) solve
+\begin{equation}\label{eq:graph}
+ X_n=M_s^n s_0+
+ \sum_{j=0}^{n-1}M_s^{n-1-j}\Pi_s N(X_j)
+ -\sum_{j=n}^\infty M_u^{n-1-j}\Pi_u N(X_j).
+\end{equation}
+The forward and backward sums, acting on the nonlinear sequence, have
+combined norm at most
+\(C'((\theta-a_0)^{-1}+(b_0-\theta)^{-1})\) by geometric summation.
+Since \(DN(0)=0\), the Lipschitz bound for \(N\) on a ball is at most
+the radius times a bound for \(D^2N\). Thus the map is a contraction
+on a small ball for \(s_0\) sufficiently small. Differentiating the
+fixed point equation gives the claimed regularity and bounds, with
+\(\Gamma(s_0)=\Pi_u X_0\). Its linear part vanishes by the formula
+at \(n=0\).
+
+Subtracting consecutive equations gives the recurrence. Conversely,
+solving the \(E_u\) recurrence backwards leaves a terminal term tending
+to zero as \((\theta/b_0)^n\). This gives \eqref{eq:graph} for any
+small forward orbit of the indicated rate. The Lipschitz estimate for
+differences applies whenever the orbits remain in the small pointwise
+ball and their weighted norms are finite. If \(b_0>1\), the same
+uniqueness argument with weight one captures all small bounded forward
+orbits. For a time-one map of our flows the bounded short-time
+derivatives give the same decay between integers.
+\end{proof}
+
+The subscript \(u\) designates the modes being corrected. When
+\(b_0\le1\) some may decay more slowly than \(\theta^n\). The graph
+then describes a specified rate of attraction.
+
+\subsection{Choosing time and center after one unit of similarity time}
+\begin{proof}[Proof of the Sobolev assertion in \thm{thm:B}]
+Use \lem{lem:graph} at \(q_\tau=(U_\tau,W_\tau-aU_\tau)\) with the
+splitting of \secnum{sec:spectral}. Choose \(\rho<\theta<1\).
+For \(\lambda\) near one and \(\xi\) near zero put
+\[
+ p=(\lambda-1,\xi),\qquad R_p g=\lambda^2g(\xi+\lambda\,\cdot),
+ \qquad T=\lambda^2,\qquad x_*=\xi .
+\]
+These transformations give the rescaled initial data exactly. At
+\(w_0=0\) the initial sheared signal equals \(-au_0\), which can be
+far from its stationary value. We therefore impose the graph equation
+at similarity time one. We seek a zero of
+\begin{equation}\label{eq:adjust}
+ \begin{aligned}
+ &\Pi_u X_1-\Gamma(\Pi_s X_1),\\
+ X_1&=\Phi_1^\tau\bigl(R_p u_0,R_p(w_0-au_0)\bigr)-q_\tau .
+ \end{aligned}
+\end{equation}
+Identify the four-dimensional range of \(\Pi_u\) with the PE unstable
+space by applying the PE projection to the first component. This is a
+uniform isomorphism by norm convergence of the projections.
+
+For the data \((P,0)\), the vectors \(S_\kappa(1)R_p(-aP)\) converge
+to zero uniformly on a small closed parameter ball. The heat multiplier
+converges strongly to zero on each vector, its norm is bounded, and
+\(\{R_pP\}\) is compact. The same reasoning works at \((P,P)\)
+and for data tending to it. For general perturbations the contribution
+is bounded by a constant times their \(X^2\) size since \(R_p\) is
+locally uniformly bounded. The map \(p\mapsto R_pP\) is \(C^2\) in
+\(X\) by the explicit formula. With \(d_0\) denoting the distance
+to the chosen reference data in the theorem, \eqref{eq:comparison}
+and \(\Gamma(s_0)=O(\|s_0\|^2)\) give in the identified coordinates
+\[
+ A_0\bigl((\lambda-1)(2+y\cdot\nabla)P+\xi\cdot\nabla P\bigr)
+       +O(|p|^2)+o_{\tau\downarrow0}(1)+O(d_0).
+\]
+The leading map from \(\R^4\) is invertible. First choose the parameter
+radius small, then \(\tau_0\) and the data radius small enough that
+all time-one values lie in the graph neighborhood and the inverse
+linear map applied to the negative error maps the closed ball into
+itself. Brouwer's theorem gives a zero. Only strong continuity of
+translations and dilations is required on the perturbation. In PE
+use the same construction on the density alone.
+
+Since \(\theta^\sigma=(s/T)^{-\log\theta}\), the orbit on the graph
+satisfies \eqref{eq:rate}
+with \(\eta=-\log\theta\) after time one in similarity variables.
+Uniform bounds on the initial unit interval give the same estimate
+there after increasing \(C\), since \(s\ge T/\e\) there. In physical
+variables the solution exists up to \(T\), and Sobolev embedding gives
+\(s\|u(t)\|_\infty\to\|U_\tau\|_\infty>0\), proving maximality and
+Type I blow-up. The estimate on \(K\) gives convergence of
+\(\sqrt{s}\,\nabla v(t,x_*+\sqrt s\,\cdot)\) uniformly to \(KW_\tau\).
+Finally smooth cutoffs of \(P\) converge to it in \(X\). Small
+nonradial perturbations supported where a cutoff is strictly positive
+preserve nonnegativity.
+\end{proof}
+
+\section{Critical traces and small global solutions}\label{sec:critical}
+We work in physical time. The same heat estimates give the restart
+in \thm{thm:B} and a global neighborhood of a large reference datum for
+\thm{thm:C}. Both uses require control of low frequencies.
+
+\subsection{The mild class}
+For a tempered distribution \(g\) with finite \(\K(g)\) the free
+evolution lies in the space of continuous \(L^2\)-valued functions
+on \(0<t\le l\) with norm
+\[
+ \|X\|_{Y_l}=\sup_{0<t\le l}t^{1/4}\|X(t)\|_2 .
+\]
+Use sums for pairs. Heat scaling gives
+\(\K(\lambda^2g(\lambda\,\cdot))=\K(g)\).
+Young's inequality gives \(\K(g)\le C\|g\|_{3/2}\). For weak
+\(L^{3/2}\) norm \(N>0\), split at height \(N/t\). Integration of
+the distribution function yields
+\[
+ \|g\,\mathbf1_{\{|g|>N/t\}}\|_1\le CN\sqrt t,\qquad
+ \|g\,\mathbf1_{\{|g|\le N/t\}}\|_2\le CNt^{-1/4}.
+\]
+Applying the \(L^1\)-to-\(L^2\) heat bound to the first part shows
+\(\K(g)\le CN\). In particular \(\K(|x|^{-2})<\infty\).
+
+Use the integral equations of \eqref{eq:shear} with \(D_0\) omitted.
+Their free terms are bounded in \(Y_l\) by \(C\K((u_0,w_0))\), since
+the fast heat evolution has norm at most \(\kappa^{-1/4}\K(Z_0)\).
+By the homogeneous Sobolev inequality \(\|Kg\|_6\le C\|g\|_2\).
+Hence
+\[
+ \|fKg\|_{3/2}\le C\|f\|_2\|g\|_2,\qquad
+ \|\e^{\nu h\Delta}\diver G\|_2\le C(\nu h)^{-3/4}\|G\|_{3/2}.
+\]
+The convolution integral is
+\(\int_0^t(t-r)^{-3/4}r^{-1/2}\dd r
+=t^{-1/4}\mathrm B(1/2,1/4)\).
+Thus the bilinear map on \(Y_l\) has norm bounded independently of
+\(l\) and \(\kappa\ge2\), also for \(l=\infty\). The scalar PE
+equation obeys the same bound.
+
+Fix a small radius \(d>0\) such that twice the bilinear norm times
+\(d\) is less than \(1/2\). By the \emph{small local mild class}
+we mean solutions of these integral equations with \(Y_l\) norm
+at most \(d\) in the sheared variables (density alone for PE) on
+some initial interval. For free norm at most \(d/2\) contraction gives
+existence and uniqueness there, followed by \(L^2\) uniqueness at
+positive times. The integral term tends to zero in distributions at
+zero. Indeed testing puts the derivative on a smooth test function,
+and the \(L^{3/2}\) product is \(O(t^{-1/2})\). Thus the specified
+heat trace is attained. For sufficiently small \(\K\) the contraction
+works globally. For \(L^2\) data the local continuous \(L^2\) solution
+has \(Y_l\) norm tending to zero with \(l\), so the two solutions agree.
+The integral kernel \(t^{-3/4}\) gives local existence on an interval
+depending only on the \(L^2\) bound, hence continuation while that
+bound stays finite.
+
+\subsection{Perturbing a bounded trajectory}
+\begin{lemma}\label{lem:restart}
+Suppose a reference solution is bounded by \(M\) in \(L^2\) on
+\([0,L]\). If the initial perturbation \(h\) has sufficiently small
+\(\K(h)\), the perturbed mild solution exists to \(L\). More generally it suffices that
+\[
+ d_\kappa(h)=\K(h_u)+\kappa^{-1/4}\K(h_Z)
+\]
+be sufficiently small, where the components refer to \eqref{eq:shear}
+and the second term is omitted in PE. On
+\([\delta,L]\), \(0<\delta<L\), the difference is bounded by
+\(C_{\delta,L,M}d_\kappa(h)\) in \(H^2\).
+At \(L\) it is also bounded by \(C_{L,M}\K(h)\) in \(\K\). The constants are uniform for PE and
+\(\kappa\ge2\).
+\end{lemma}
+\begin{proof}
+Take \(l>0\) so small that the reference trajectory is small in \(Y_l\),
+using \(Ml^{1/4}\). The free difference in \(Y_l\) is at most
+\(d_\kappa(h)\), by changing heat time in the second component.
+Contract the difference equation in a ball of radius
+\(2d_\kappa(h)\) in \(Y_l\). In particular the \(L^2\) difference is small
+at time \(l\). Finitely many \(L^2\) restarts along the bounded
+trajectory give the \(L^2\) estimate on every positive closed
+subinterval, even if the initial difference has large or infinite
+\(L^2\) norm.
+
+For the endpoint heat norm retain the initial free term separately.
+One has \(\K(\e^{\nu t\Delta}h)\le\K(h)\) and
+\[
+ \K(\e^{\nu t\Delta}\diver G)
+ \le C\sup_{b>0} b^{1/4}(b+\nu t)^{-3/4}\|G\|_{3/2}
+ \le C(\nu t)^{-1/2}\|G\|_{3/2}.
+\]
+The product difference is bounded by \(C_{L,M}r^{-1/2}d_\kappa(h)\)
+in \(L^{3/2}\) on \(0<r\le L\). The time integral at the endpoint
+costs \(\int_0^L(L-r)^{-1/2}r^{-1/2}\dd r=\pi\). Keeping this
+estimate separate is necessary because the \(L^2\) bound alone does
+not control \(\K\) at low frequencies.
+
+To upgrade the difference at positive times we use, for \(s\ge0\),
+\[
+ \|fKg\|_{H^{s-3/4}}\le C_s\|f\|_{H^s}\|g\|_{H^s}.
+\]
+At low field frequencies the weighted Fourier \(L^1\) bound suffices.
+At high frequencies \(Kg\in H^{s+1}\). For \(s=0\) use
+\(L^{3/2}\hookrightarrow H^{-3/4}\), and for \(s=1\) use
+\(H^1\cdot H^2\to H^1\) by the product rule. Bilinear interpolation
+gives exponent \(-3/4+7s/4\ge s-3/4\) on \([0,1]\).
+For \(s\ge1\) split the Fourier convolution into the two regions
+according to the larger frequency. If the density frequency dominates,
+put the field in Fourier \(L^1\). Otherwise use
+\[
+ \|\langle\xi\rangle^{-1}\widehat f\|_1
+ \le\|\langle\xi\rangle^{-2}\|_2\|f\|_{H^1}
+\]
+and put the compensating weight on the field, which has one extra
+derivative. This bounds the high-frequency product in \(H^s\).
+The heat operator with divergence can now gain \(1/8\) of a derivative
+over the input \(H^s\) regularity of the two factors, with kernel
+\(C_L(1+t^{-15/16})\), since
+\((1+3/4+1/8)/2=15/16\).
+Apply this estimate to each trajectory and to the two terms in their
+product difference. Sixteen restarts on nested intervals with left
+endpoints increasing from \(\delta/2\) to \(\delta\) give the assertion.
+\end{proof}
+
+In particular, a reference solution entering the small global \(\K\)
+ball at time \(L\) with a fixed margin has a global neighborhood in
+the initial heat norm. Its radius can be chosen uniformly under the
+bounds of \lem{lem:restart}.
+
+\subsection{The range of the blow-up estimate}
+\begin{proof}[Proof of the critical-trace assertion in \thm{thm:B}]
+Fix \(0<t_0<1\), say \(t_0=1/4\), and put \(l_0=\sqrt{1-t_0}\).
+The PE solution from \(P\) is
+\((1-t)^{-1}P(x/\sqrt{1-t})\). For PP from \((P,0)\),
+\eqref{eq:comparison} in physical time and strong convergence of
+\(\e^{\kappa t_0\Delta}P\) to zero in \(X\) give
+\[
+ l_0^2(u,w)(t_0,l_0\,\cdot)\ \longrightarrow\ (P,P)
+                         \quad\text{in }X^2 .
+\]
+These reference trajectories are bounded on \([0,t_0]\).
+Here \(h_Z=w_0-a(u_0-P)\), so
+\(d_\kappa(h)\le 3\K(u_0-P)+\tau^{1/4}\K(w_0)\).
+By \lem{lem:restart} the rescaled data at \(t_0\) thus lie in the second Sobolev neighborhood of
+\thm{thm:B}. In PE the rescaled reference is \(P\) itself.
+
+Apply \secnum{sec:graph} from that positive time. If the restarted
+solution has parameters \(\widehat T,\widehat x_*\), then
+\(T=t_0+l_0^2\widehat T\) and \(x_*=l_0\widehat x_*\).
+The remaining times satisfy \(s=l_0^2\widehat s\). Consequently
+\eqref{eq:rate} holds for \(t_0\le t<T\), with a fixed change of
+constant. Uniqueness is in the small local mild class specified above.
+For a fixed compact datum in the open Sobolev basin, a sufficiently
+short positive restart remains in that basin by strong continuity.
+The lemma gives a critical neighborhood there as well.
+\end{proof}
+
+\begin{remark}
+The positive restart is essential. Let \(\chi\in C_c^\infty\) equal one
+near zero. The perturbation \(\epsilon\chi(x)|x|^{-2}\) is small in weak
+\(L^{3/2}\) and in \(\K\) as \(\epsilon\to0\), but fails to be locally
+in \(L^2\). Even \(\epsilon\chi(x)|x|^{-1}\), which lies in \(L^2\),
+fails to lie in \(H^1\). A uniform bound in \eqref{eq:rate} down to
+\(t=0\) would bound the original densities in \(H^2\) near zero,
+since \(s\to T>0\). A weakly convergent subsequence in \(H^2\) would
+then realize the prescribed distributional trace in \(H^2\), which
+is impossible in either example.
+\end{remark}
+
+\section{Blow-up near the concentration of the steady core}\label{sec:finite}
+Cutting off a higher profile makes its mass finite but can move it
+away from the stable graph. We correct the cutoff on a fixed compact
+set. It suffices to correct every spectral direction outside a suitable
+circle, so a count of unstable or neutral modes is unnecessary.
+
+\subsection{Compactness in the linearized flow}
+Fix a PE profile \(P_n\) from \prop{prop:continue}. All constants in
+this section may depend on it. The PE time-one derivative
+\(D F_1(P_n)\) is a compact perturbation of \(S_1(1)\). To prove this,
+consider the linearized flux
+\[
+ \mathcal A f=P_n Kf+fKP_n .
+\]
+It maps \(X\) compactly into \(H^{2-\delta}\) for \(0<\delta<1\).
+On bounded sets this follows from the \(H^2\) estimate and Rellich
+compactness after localization. For the first product the tail is
+small in \(H^2\) operator norm by cutting off \(P_n\) in \(X\) and
+using \eqref{eq:field}. For the second product use uniform vanishing
+at infinity of \(KP_n\) and its first two derivatives, which follows
+from \(V'=-H/r\) and the differentiated estimates of \secnum{sec:radial}.
+These estimates control the cutoff derivatives as well.
+
+The difference of the time-one derivatives from the free operator is
+\[
+ -\int_0^1 S_1(1-t)\diver\mathcal A\,DF_t(P_n)\dd t .
+\]
+The norm of \(S_1(1-t)\diver:H^{2-\delta}\to X\) is at most
+\(C(1-t)^{-(1+\delta)/2}\), integrable at one. Approximate
+\(\mathcal A\) in the weaker target norm by finite-rank operators
+and discard an arbitrarily short terminal interval. On the remaining
+interval each output vector under \(S_1(1-t)\diver\) varies continuously
+in \(X\). Uniform step approximations in \(t\) then yield finite-rank
+operators after integration against the bounded scalar functionals
+of \(DF_t(P_n)\). This proves compactness.
+
+By analytic Fredholm theory, outside the disk \(|\zeta|\le\e^{-1/4}\)
+the spectrum consists of isolated eigenvalues of finite algebraic
+multiplicity. Indeed one can factor the resolvent problem through the
+free resolvent and an analytic compact operator, with invertibility
+for \(|\zeta|\) large. Choose \(\rho_*\in(\e^{-1/4},1)\) whose
+circle avoids this spectrum. There are only finitely many eigenvalues
+outside that circle.
+
+Use the PP stationary pairs of \prop{prop:continue} and pass to the
+sheared variables. By \eqref{eq:comparison} their time-one derivatives
+differ in norm by \(o(1)\) from
+\(\operatorname{diag}(DF_1(P_n),S_\kappa(1))\).
+For this application take a sufficiently small neighborhood of
+\(P_n\), whose PE flow stays bounded up to time one by local dependence.
+The comparison resolvent is uniformly bounded on a closed annulus
+\(a_0\le|\zeta|\le b_0\) around \(\rho_*\), with
+\(\e^{-1/4}<a_0<\rho_*<b_0\), and on a common large circle.
+The resolvent identity gives norm convergence of the exterior
+projections to the PE exterior projection on the first component
+and zero on the second. Integrating the resolvent against
+\(\zeta^j\) on the inner circle and \(\zeta^{-j}\) around the exterior
+spectrum gives the bounds in \lem{lem:graph} with \(\theta=\rho_*\).
+The resulting graphs have uniform neighborhoods and second derivative
+bounds for small \(\tau\). The argument restricts to the radial spaces.
+All projections preserve real data by conjugation symmetry.
+
+\subsection{A compact correction at zero initial signal}
+Let \(\Pi\) be the PE exterior projection on the radial space, of
+rank \(k\). Choose real radial \(\phi_1,\ldots,\phi_k\in C_c^\infty\)
+such that the vectors \(\Pi DF_1(P_n)\phi_j\) form a basis of its range.
+This is possible by density and invertibility on the finite-dimensional
+exterior space. With \(T=1\), \(x_*=0\), take a smooth nonincreasing
+radial cutoff \(\chi_R(r)=\chi(r/R)\), with \(0\le\chi\le1\), equal
+to one on \([0,1]\) and zero on \([2,\infty)\). Set
+\begin{equation}\label{eq:cut}
+ f=\chi_R P_n+\sum_{j=1}^k t_j\phi_j,\qquad
+ (u_0,Z_0)=(f,-af).
+\end{equation}
+This is \(w_0=0\) and we take \(v_0=0\). In PE keep only \(f\).
+
+At time one impose \eqref{eq:adjust} with the present stationary pair
+and splitting, using \(p=0\) and varying the coefficients \(t_j\).
+Identify the exterior ranges by applying \(\Pi\) to the density. As
+\(R\to\infty\) and \(\tau\downarrow0\) the graph equation at \(t_j=0\)
+tends to zero and its coefficient derivative tends to the chosen basis.
+Indeed \(\chi_RP_n\to P_n\) in \(X\), the free fast term decays strongly
+on each of \(P_n,\phi_1,\ldots,\phi_k\), and \eqref{eq:comparison}
+controls the remaining terms in \(C^1\). The cutoff error in the free
+term is bounded by \(C\|(\chi_R-1)P_n\|_X\), uniformly in \(\tau\).
+Finally \(D\Gamma(0)=0\).
+
+Uniform second derivative bounds now give a zero with arbitrarily small
+coefficients, by contraction using the limiting inverse, for all \(R\)
+above a fixed cutoff and all \(\tau\) below a fixed positive bound,
+including PE. If \(k=0\) there is nothing to correct. The supports of
+the \(\phi_j\) lie in a fixed ball where \(P_n\) has a positive minimum.
+Consequently \(f\ge0\) for the chosen coefficients. The graph gives
+exponential convergence in similarity time and Type I blow-up.
+
+\subsection{Control over all centers}
+For a decreasing radial function, the layer-cake formula reduces the
+ball integral to integrals of volumes of intersections of two balls.
+At any fixed radius these are maximized by concentric balls. Thus
+\[
+ \M\bigl(\mu^{-2}q(\cdot/\mu)\bigr)=m_*,
+ \qquad \M(|x|^{-2})=1 .
+\]
+By the triangle inequality, \eqref{eq:weighted} implies
+\[
+ \big|\M(P_n)-m_*\big|
+ \le \sup_{r>0} r^2\big|P_n(r)-\mu_n^{-2}q(r/\mu_n)\big| .
+\]
+This step needs no monotonicity of \(P_n\). The cutoff preserves the
+upper bound and, for large \(R\), the lower bound obtained at the
+maximizing ball of the rescaled core. The corrections change the
+concentration by at most \(\sum_j |t_j|\M(\phi_j)\).
+Given any tolerance about \(m_*\), we can therefore first fix \(n\)
+and then choose a cutoff threshold and a common interval of small
+\(\tau\) so that all the resulting \(f\) meet that tolerance.
+Meanwhile \(\|f\|_{3/2}^{3/2}\) grows without bound with \(R\), since
+the tail of \(P_n\) contributes a positive multiple of
+\(\int^R\dd r/r\) outside the correction ball.
+
+\section{Global solutions with prescribed critical quantities}\label{sec:global}
+The global comparison datum comes from the same steady core. Its
+cutoff removes the far field while preserving the maximizing ball.
+A distant annulus can then raise the strong norm at arbitrarily small
+cost in the heat norm.
+
+\subsection{Decay of a truncated steady solution}
+Choose \(R_0\) larger than a maximizing radius in \eqref{eq:maximum}.
+Set \(g_0=\chi_{R_0}q\), so \(\M(g_0)=m_*\).
+\begin{lemma}\label{lem:decay}
+The PE solution from \(g_0\) is global and \(\|u(t)\|_{3/2}\to0\).
+\end{lemma}
+\begin{proof}
+For a smooth radial solution set \(M(t,r)=\int_0^r u(t,a)a^2\dd a\).
+The flux and its initial sign are
+\begin{equation}\label{eq:mass}
+ \begin{aligned}
+ M_t&=M_{rr}-2M_r/r+MM_r/r^2,\\
+ M_t(0,r)&=r^2\chi_{R_0}'q+
+ \chi_{R_0}q\bigl(M(0,r)-r^2F'\bigr)\le0 .
+ \end{aligned}
+\end{equation}
+Here \(q'=-F'q\), \(r^2F'=\int_0^r q(t)t^2\dd t\), and
+\(\chi_{R_0}'\le0\).
+
+On any bounded interval of smooth existence the maximum principle
+with the actual field as coefficient gives \(u\ge0\).
+To see integrability and conservation of mass, solve the linear density
+equation with this bounded field in \(L^1\cap L^2\) by Volterra
+iteration. The divergence heat kernel has \(L^1\) norm \(Ct^{-1/2}\)
+and integral zero. Uniqueness in \(L^2\) identifies the solution, and
+integration gives conservation. This argument applies also to the
+compact PP data in this paper. For nonnegative \(v_0\) the PP heat
+formula then gives \(v\ge0\).
+
+Radial decrease in PE follows by differentiating
+\(u_t=u_{rr}+(2/r+M/r^2)u_r+u^2\). The equation for \(u_r\) has
+drift \(2/r+M/r^2\) and zeroth order coefficient
+\(-2/r^2+3u-2M/r^3\), bounded above. Since \(u_r\) vanishes at zero
+and infinity, the maximum principle with a decreasing exponential
+time weight gives \(u_r\le0\). Vanishing at infinity is uniform on
+compact smooth time intervals by Sobolev continuity.
+Differentiating \eqref{eq:mass} in time gives for \(M_t\) drift
+\(-2/r+M/r^2\) and zeroth order coefficient \(u\). The identity
+\(M_t=r^2u_r+Mu\) bounds its growth by \(C(1+r^2)\). To localize,
+subtract \(\epsilon\e^{Ct}(1+r^4)\), a strict supersolution for large
+\(C\) since \(M\) and \(u\) are bounded on the interval. With an
+exponential time weight larger in exponent than \(\sup u\), any
+positive maximum must be interior, also at the singular end since
+\(M_t(t,0)=0\). Letting \(\epsilon\downarrow0\) gives \(M_t\le0\).
+
+Taking \(r\downarrow0\) in \(3M(t,r)/r^3\le3M(0,r)/r^3\) yields
+\(u(t,0)\le1\). Radial decrease and mass conservation give a uniform
+\(L^2\) bound. Thus the solution continues by \secnum{sec:critical}.
+On unit intervals after time one the same interior smoothing gives
+uniform bounds of any fixed spatial order. Take any sequence of time
+translates tending to infinity and extract a convergent subsequence on
+bounded cylinders using these estimates and the equation. The limiting
+mass at each \(r\) equals the monotone limit \(M_\infty(r)\) at every
+translated time. Its radial derivative determines a stationary density
+\(u_\infty\), of finite mass by Fatou's lemma. The zero flux identity
+gives \(u_\infty'=-M_\infty u_\infty/r^2\). A positive value at any
+\(r>0\) would imply a positive lower bound out to infinity by integration,
+since \(M_\infty\) is bounded. Hence the limit vanishes. Every such
+sequence admits this conclusion, so \(u(t,0)\to0\). Interpolation
+with the conserved \(L^1\) norm proves decay in \(L^{3/2}\).
+\end{proof}
+
+\subsection{A common global neighborhood}
+By \lem{lem:decay} choose a finite \(t_1>0\) when the PE density is
+strictly inside the small \(\K\) ball of \secnum{sec:critical}, allowing
+a fixed factor for a pair of sources and the bounded shear.
+For PP from \((g_0,0)\), \eqref{eq:comparison} in physical time
+gives density convergence in \(L^2\) on \([0,t_1]\) and a common
+\(L^2\) bound for the source pairs. At \(t_1\) the density converges
+also in \(L^{3/2}\), by interpolation with the common \(L^1\) bound.
+The free fast term \(-a\e^{\kappa t_1\Delta}g_0\) tends to zero in
+\(L^{3/2}\) by the \(L^1\) heat estimate. For the driven part of \(Z\)
+the heat norm bound in \lem{lem:restart} gives
+\[
+ \K\bigl(Z(t_1)+a\e^{\kappa t_1\Delta}g_0\bigr)
+ \le C\int_0^{t_1}(\kappa(t_1-r))^{-1/2}\|u(r)\|_2\|w(r)\|_2\dd r
+ =O(\kappa^{-1/2}).
+\]
+Thus both sources enter the small global regime with a fixed margin,
+uniformly for sufficiently small \(\tau>0\). By \lem{lem:restart}
+there is a common \(\delta>0\) such that every smooth nonnegative
+compact density \(g\) with \(\K(g-g_0)<\delta\) gives a global
+solution in PE and in this PP interval with zero initial signal.
+
+\subsection{Prescribing the strong norm and concentration}
+\begin{proof}[Proof of \thm{thm:C}]
+We first prescribe norm and concentration on the blow-up side.
+Choose \(\sigma>0\) as small as desired so that for every
+\(c\in J=(m_*+2\sigma,m_*+3\sigma)\),
+\[
+ \lambda=c/m_*\in(1,3/2),\qquad
+ |\lambda-1|\K(g_0)<\delta/2 .
+\]
+Use \secnum{sec:finite} with tolerance less than \(\sigma\).
+Take a nonnegative smooth radial function \(h\) supported in
+\(1<|x|<2\) with \(\M(h)=1\). Add to the density in \eqref{eq:cut},
+\emph{before} solving for the coefficients, the term
+\[
+  a D^{-2}h(x/D),\qquad D=4R,\qquad 0\le a\le m_*+4\sigma .
+\]
+Here \(a\) denotes a shell amplitude, independent of the shear.
+The shell tends to zero in \(X\) uniformly in \(a\). In fact
+the \(L^2\) norm of each derivative of order \(j\le2\) is
+\(O(D^{-1/2-j})\). The strong norm \(\|\cdot\|_{3/2}\) and
+the concentration of this shell, however, are \(a\|h\|_{3/2}\)
+and \(a\). The contraction of \secnum{sec:finite} therefore still
+gives nonnegative blow-up data \(f_{R,a}\) for all \(R\ge R_1\)
+and all \(0\le\tau<\tau_c\), after increasing \(R_1\) and decreasing
+\(\tau_c>0\) once. For fixed \(\tau\) the corrections depend continuously
+on \((R,a)\) by uniform contraction. Both critical quantities are
+continuous, since Hölder's inequality gives \(\M(v)\le C\|v\|_{3/2}\).
+
+On the face \(a=0\) we have \(\M(f_{R,0})<c\). On the opposite face
+the shell alone gives \(\M(f_{R,a})\ge m_*+4\sigma>c\).
+At \(R=R_1\) the strong norms are uniformly bounded. Choose \(N_0\)
+larger than this bound and than \(3\|g_0\|_{3/2}/2\).
+For each \(N\ge N_0\) choose \(R_2>R_1\) so large that
+\(\|f_{R_2,a}\|_{3/2}>N\) for all \(a\), using the unaltered
+inverse-square tail inside \(R_2\). The two differences from the
+targets have a common zero on the rectangle. Indeed subtract the
+vector \((\|f_{R,a}\|_{3/2}-N,\M(f_{R,a})-c)\) from \((R,a)\) and
+project back onto the rectangle coordinatewise. The strict signs
+exclude boundary fixed points, so a Brouwer fixed point gives both
+equalities. Call this density \(f\).
+
+For the global solution we instead use the small heat norm of a
+long, low-amplitude tail.
+Choose \(\epsilon<m_*/4\) with
+\(\epsilon\K(|x|^{-2})<\delta/2\). For any nonnegative smooth radial
+tail \(j\) supported in \(r\ge D>2R_0\) and bounded by
+\(\epsilon/r^2\), heat positivity gives \(\K(j)<\delta/2\).
+A ball meeting both supports has radius at least \((D-2R_0)/2\),
+so its contribution to \eqref{eq:morrey} for \(\lambda g_0+j\) is
+at most
+\[
+ \frac{\lambda\|g_0\|_1}{2\pi(D-2R_0)}+\epsilon<\lambda m_*
+\]
+for \(D\) large enough. A ball meeting just the tail contributes at
+most \(\epsilon\), and the maximizing core ball still gives
+\(\lambda m_*\). Thus \(\M(\lambda g_0+j)=\lambda m_*\) exactly.
+
+Take a smooth tail supported in \([D,2L]\) equal to \(\epsilon/r^2\)
+on \([2D,L]\), with \(L>2D\). Its \(L^{3/2}\) norm to the power
+\(3/2\) is at least \(4\pi\epsilon^{3/2}\log(L/(2D))\).
+Choose \(L\) large and multiply the tail by a scalar in \([0,1]\)
+to achieve \(\|\lambda g_0+j\|_{3/2}=N\) by continuity.
+This \(g=\lambda g_0+j\) satisfies \(\K(g-g_0)<\delta\), hence is
+global. Finally, for each of \(v=f,g\) replace \(v\) by
+\(d^2v(d\,\cdot)\) with \(d=\|v\|_1/M\). This sets each mass to
+\(M\), leaves both critical quantities unchanged and preserves the
+two outcomes and zero initial PP signal by parabolic scaling.
+\end{proof}
+
+\section{Realization by compact data}\label{sec:all}
+There are two new issues at general \(\tau\). The shear in
+\eqref{eq:shear} is singular at equal diffusivities, and cutting off
+the potential requires preserving its Laplacian while making the
+potential itself nonnegative.
+
+\subsection{The triangular evolution}
+Fix \(\kappa=1/\tau>0\). In the original source variables the free
+similarity semigroup is
+\begin{equation}\label{eq:triangular}
+ \mathbf S(t)=
+ \begin{pmatrix}
+ S_1(t)&0\\[2pt]
+ \dfrac{\kappa(S_1(t)-S_\kappa(t))}{\kappa-1}&S_\kappa(t)
+ \end{pmatrix}.
+\end{equation}
+This follows by solving the triangular heat equations before dilation.
+At \(\kappa=1\) the lower left entry is
+\(-\partial_\nu S_\nu(t)|_{\nu=1}\). Its Fourier multiplier before
+the common dilation and scalar factor is
+\(l|\xi|^2\e^{-l|\xi|^2}\), \(l=1-\e^{-t}\).
+It is bounded by \(C\e^{-l|\xi|^2/2}\) and tends pointwise to zero
+as \(t\downarrow0\). This gives strong continuity and
+\(\|\mathbf S(t)\|\le C_\kappa\e^{-t/4}\) for all \(t\ge0\),
+together with the short-time smoothing estimates of \secnum{sec:flow}
+for fixed \(\kappa\). The nonlinear term in the Duhamel integral is
+\((\B(u,w),0)\). We obtain a \(C^2\) local flow on \(X^2\) exactly
+as in \prop{prop:flow}.
+
+\begin{proof}[Proof of \thm{thm:D}]
+First take \(\tau>0\). At the stationary pair \(Q=(U,W)\) the linearized flux maps
+\((f,g)\) to \(UKg+fKW\). As in \secnum{sec:finite}, it maps the
+unit ball of \(X^2\) into a relatively compact subset of \(H^{2-\delta}\)
+for \(0<\delta<1\). In particular \(KW=\nabla V\) and its derivatives
+through order two vanish at infinity by the exterior estimates.
+The Duhamel approximation there applies to \(\mathbf S\), so the
+time-one derivative is a compact perturbation of \(\mathbf S(1)\).
+The bound for \(\mathbf S(n)\) gives free spectral radius at most
+\(\e^{-1/4}\). Choose a separating circle of radius in
+\((\e^{-1/4},1)\) as in \secnum{sec:finite} and apply \lem{lem:graph}
+on the full space. This gives a local strong stable manifold of finite
+codimension. The power bound on its tangent space and the short-time
+bound give linear exponential decay there.
+
+To meet the graph with compact data, first note that
+\[
+ \big\{(\phi,-\Delta\psi):\phi,\psi\in C_c^\infty(\R^3)\big\}
+\]
+is dense in \(X^2\). A continuous functional on \(X\) annihilating all
+such Laplacians would be a harmonic \(H^{-2}\) distribution. Its
+Fourier transform is locally square integrable and supported at zero,
+hence vanishes. Choose finitely many real directions of this form whose
+exterior projections constitute a basis. All corresponding functions
+are supported in some fixed ball \(B_{R_1}\).
+
+For large \(R\) define the physical data
+\[
+ u_R=\chi_R U,\qquad v_R=\chi_R\bigl(V-V(R)+C_V\bigr).
+\]
+We can choose \(C_V\) independent of \(R\) so that
+\(V(r)-V(R)+C_V\ge1\) for \(0\le r\le2R\). Indeed
+\(V(r)=-2b\log r+\mathrm{const}+O(r^{-2})\) with \(b>0\),
+and \(V\) is smooth on each fixed ball. On \(R\le r\le2R\)
+the shifted factor is bounded and its derivatives of orders
+\(1\le j\le3\) are \(O(R^{-j})\). Expanding
+\[
+ -\Delta v_R-\chi_R W
+ =-2\nabla\chi_R\cdot\nabla V
+   -(\Delta\chi_R)(V-V(R)+C_V)
+\]
+gives \(O(R^{-2-j})\) for derivatives of order \(0\le j\le2\),
+supported on that annulus. The \(X\) norm of the discrepancy is
+\(O(R^{-1/2})\), so \((u_R,-\Delta v_R)\to Q\) in \(X^2\).
+
+Correct the compact functions by adding linear combinations of
+\((\phi,\psi)\) before taking the Laplacian of the second component.
+The derivative of the graph equation at time zero in these coefficients
+tends to the chosen basis since \(D\Gamma(0)=0\). Local inversion gives
+coefficients tending to zero. Both functions remain nonnegative by
+the strict lower bounds on \(B_{R_1}\). To obtain a nonradial example
+first add a nonnegative nonradial density bump, of norm tending to zero,
+on a fixed annulus outside \(B_{R_1}\) and inside \(B_R\). The corrections
+cannot erase its angular dependence. The graph gives \eqref{eq:rate}
+with \(T=1\), \(x_*=0\). Positivity up to blow-up follows from the
+maximum principle and the PP heat formula as in \lem{lem:decay}.
+
+For PE use the splitting of \secnum{sec:finite} on the full space
+\(X\). Choose compact density directions whose projections form a basis of
+the exterior space. Correct \(\chi_R P_n\) on their fixed support
+after inserting the same annular bump. The graph derivative on the
+coefficients tends to the projected basis, and the positive minimum
+of \(P_n\) on the correction ball again preserves nonnegativity.
+\end{proof}
+
+\begin{corollary}[Linear signal degradation]\label{cor:loss}
+Replace the signal equation by \(\tau v_t=\Delta v-\lambda v+u\),
+where \(\tau>0\) and \(\lambda\ge0\) are fixed. Every profile from
+\thm{thm:A} at this \(\tau\) is still a Type I blow-up limit of smooth
+compact nonnegative data with nonradial density, at any sufficiently
+small prescribed \(T>0\). The estimate \eqref{eq:rate} holds with
+that profile and some \(\eta>0\).
+\end{corollary}
+\begin{proof}
+In similarity variables adjoin the scalar
+\(h=\kappa\lambda T\e^{-\sigma}\) with \(h_\sigma=-h\).
+The only change in the source equations is the term \(-hw\)
+in the second equation. This bounded bilinear term preserves the
+\(C^2\) local flow, and \((Q,0)\) is stationary.
+The derivative of the augmented time-one map has the form
+\[
+ \begin{pmatrix} M & d\\0&\e^{-1}\end{pmatrix},
+\]
+where \(M\) is the derivative used in \thm{thm:D} and \(d\in X^2\).
+The same separating circle works since \(\e^{-1}<\e^{-1/4}\).
+By the triangular resolvent the exterior projection has range in
+\(X^2\times\{0\}\) and restricts there to the old exterior projection.
+In particular \(\widetilde\Pi_u(d_j,0)=(\Pi_u d_j,0)\) for each
+compact correction direction \(d_j\) from the preceding proof.
+These projected vectors form a basis of the augmented exterior range.
+Apply \lem{lem:graph} and solve the graph
+equation as above with \(h(0)=\kappa\lambda T\) held fixed and small.
+The residual tends to zero as \(R\to\infty\) and \(T\downarrow0\),
+and the coefficient derivative tends to the same basis. The annular
+bump still ensures nonradiality. For the resulting rescaled functions
+\(f,v\), take physical data \(T^{-1}f(x/\sqrt T),v(x/\sqrt T)\).
+The heat formula now includes a positive damping factor, so the
+positivity argument still applies.
+\end{proof}
+
+\begin{corollary}[The same initial signal]\label{cor:signal}
+For \eqref{eq:ks} at every \(\tau>0\) there are smooth nonnegative compactly supported
+data \((f,v_0)\) and \((g,v_0)\) with equal density masses and equal,
+arbitrarily large \(L^{3/2}\) density norms. The first solution blows
+up at Type I rate and the second is global.
+\end{corollary}
+\begin{proof}
+Choose \((f,v_0)\) from the proof of \thm{thm:D}, increasing \(R\) to
+make the density norm as large as desired by its inverse-square tail.
+Keep \(v_0\) fixed. With zero density the sources evolve as
+\((0,\e^{\kappa t\Delta}(-\Delta v_0))\). The second component tends
+to zero in \(\K\), by the \(L^1\)-to-\(L^{3/2}\) heat estimate.
+
+For each fixed \(\kappa>0\) the physical counterpart of
+\eqref{eq:triangular} gives all the estimates of \secnum{sec:critical},
+with constants depending on \(\kappa\). For \(\kappa\ne1\) its entries
+are linear combinations of heat operators. At \(\kappa=1\) write the
+extra multiplier as
+\[
+ t|\xi|^2\e^{-t|\xi|^2}
+   =\big(t|\xi|^2\e^{-t|\xi|^2/2}\big)\e^{-t|\xi|^2/2}.
+\]
+The first factor has a convolution kernel of uniformly bounded \(L^1\)
+norm by scaling and commutes with heat evolution. This preserves the
+estimates including the endpoint heat norm. By \lem{lem:restart} a
+sufficiently small population in \(\K\) therefore gives a global
+solution with this fixed signal.
+
+Use the annular tail of \secnum{sec:global} alone, with sufficiently
+small amplitude and then sufficient length, to match the strong norm
+of \(f\). Dilation of this density alone can match its mass while
+preserving its small \(\K\) norm. Global existence follows anew from
+the fixed-signal neighborhood. This argument gives no equality of
+\(\M\) at arbitrary \(\tau\).
+\end{proof}
+
+\section{The angular trace without radial symmetry}\label{sec:mean}
+For a nonradial density the mean of the flux need not factor into
+means of the density and the field. Positivity allows us to replace
+the field by a weighted radial drift. The resulting equation is useful
+at infinity if one can bound the growth of the enclosed mass on the
+short scale \(1/r\). A running maximum provides this bound. To recover the angular
+distribution we then include the tangential flux in the mass tested
+against a function on the sphere.
+
+\begin{proof}[Proof of \thm{thm:E}]
+The smooth density satisfies the linear equation
+\[
+ \Delta U-(y/2+\nabla V)\cdot\nabla U-(1+\Delta V)U=0 .
+\]
+Its coefficients are bounded on each compact set. Since \(U\ge0\)
+and \(U\not\equiv 0\), the local Harnack inequality on overlapping
+balls gives \(U>0\) everywhere. Thus \(\uav(r)>0\) and
+\[
+ M(r)=\int_0^r t^2\uav(t)\dd t,\qquad
+ \beta(r)=\frac{\overline{U\partial_r V}(r)}{\uav(r)}
+\]
+are well defined, with \(M(r)>0\) for \(r>0\) and
+\(|\beta|\le C:=\|\nabla V\|_\infty\). Integration over a ball gives
+\[
+ r^2\bigl(\uav'-\beta\uav\bigr)
+ =M+\tfrac12(r^3\uav-3M),\qquad
+ \uav'=(r/2+\beta)\uav-M/(2r^2).
+\]
+Integrate the latter equation backwards. Boundedness of \(\uav\)
+and \(\beta\) makes the boundary term vanish at infinity. Multiplying
+the result by \(r^2\) gives
+\begin{equation}\label{eq:means}
+ M'(r)=\frac12\int_0^\infty
+ \left(\frac r{r+h}\right)^2
+ \exp\left(-\frac{rh}2-\frac{h^2}4-\int_r^{r+h}\beta(t)\dd t\right)
+ M(r+h)\dd h .
+\end{equation}
+
+For a large \(r\), maximize \(M(t)/t^4\) over \(t\ge r\).
+A maximizer exists since \(M(t)=O(t^3)\) and \(M(r)>0\).
+At any maximizing \(t\),
+\(M(t+h)/M(t)\le(1+h/t)^4\) for \(h\ge0\).
+Inserting this in \eqref{eq:means} and setting \(a=(1-2C/t)^{-1}\)
+gives
+\[
+ \frac{t M'(t)}{M(t)}
+ \le \frac t2\int_0^\infty(1+h/t)^2\e^{-(t/2-C)h}\dd h
+ =a+\frac{4a^2}{t^2}+\frac{8a^3}{t^4}<2
+\]
+for \(t\ge16(C+1)\), since then \(a\le8/7\).
+An interior maximum would require \(tM'(t)/M(t)=4\). It follows
+that the maximum is at \(r\) and the estimate holds for every such
+\(r\), giving \(M'/M\le1/r+O(r^{-2})\).
+
+Conversely \(M(r+h)\ge M(r)\). Hence
+\[
+ \frac{rM'(r)}{M(r)}\ge
+ \frac r2\int_0^\infty(1+h/r)^{-2}\e^{-rh/2-h^2/4-Ch}\dd h
+ \ge 1-\frac{2C}r-\frac{6}{r^2}.
+\]
+Indeed the loss in the product multiplying \(\e^{-rh/2}\) is bounded
+by \(2h/r+h^2/4+Ch\). We have proved
+\((\log(M/r))'=O(r^{-2})\). Its integrability yields
+\(M(r)/r=A(1+O(r^{-1}))\) with \(0<A<\infty\).
+Substituting in the two bounds for \(M'/M\) gives
+\(M'=A(1+O(r^{-1}))\), proving both assertions for the density.
+The enclosed mass diverges linearly and Jensen's inequality on spheres
+gives
+\(\int_{|y|<R}U^{3/2}\dd y\ge4\pi\int_0^R r^2\uav(r)^{3/2}\dd r\),
+whose right side diverges logarithmically.
+
+For PP, spherical averaging commutes with the Laplacian and radial
+dilation. Thus \(I=-r^2\vav'\) satisfies \eqref{eq:signal} with
+\(\uav\) replacing \(U\), since \(I=O(r^2)\) excludes the growing
+homogeneous solution. Setting \(r=0\) gives the Gaussian formula for
+\(b\), strictly positive by nontriviality of the density. Boundedness
+of \(r^2\uav(r)\) gives \(I=2br+O_\tau(r^{-1})\) at infinity.
+Integration proves \(\vav=-2b\log r+O(1)\).
+
+It remains to obtain convergence as measures. Let \(\varphi\) be smooth
+on \(\mathbb S^2\), extended with degree zero. Write
+\(q_\varphi=\overline{U\varphi}\),
+\(F_\varphi=r^2q_\varphi\) and
+\(B_\varphi=\overline{\varphi U\partial_r V}\).
+Write \(\nabla_S,\Delta_S\) for the unit-sphere operators.
+The useful primitive of the tested equation is
+\[
+ H_\varphi(r)=\int_0^r\left(
+ F_\varphi(t)+2\overline{U\Delta_S\varphi}(t)
+ +2t\overline{U\nabla V\cdot\nabla_S\varphi}(t)\right)\dd t .
+\]
+In fact, testing the density equation on a ball and integrating by
+parts on each sphere gives
+\[
+ q_\varphi'=\tfrac r2 q_\varphi+B_\varphi-H_\varphi/(2r^2).
+\]
+The two angular terms come from the Laplacian and the tangential
+flux, respectively. The inner boundary term at radius \(\epsilon\)
+is \(O(\epsilon^2)\) by smoothness and the radial constancy of the
+test. Backward integration gives, with \(t=r+h\),
+\[
+ F_\varphi(r)=\int_0^\infty \e^{-rh/2-h^2/4}
+ \left(\frac r t\right)^2
+ \left(\frac{H_\varphi(t)}2-t^2 B_\varphi(t)\right)\dd h .
+\]
+
+Put \(L=\|\varphi\|_\infty+\|\nabla_S\varphi\|_\infty\) and
+\(K_2=\|\Delta_S\varphi\|_\infty\). Positivity and the mean estimate
+give, for \(r\ge 1\),
+\[
+ |F_\varphi|+r^2|B_\varphi|\le C L,\quad
+ |H_\varphi'-F_\varphi|\le C(L/r+K_2/r^2),\quad
+ |H_\varphi|\le C(rL+K_2).
+\]
+Here the constant can depend on the profile. In the last integral
+replace \(H_\varphi(t)\) by \(H_\varphi(r)\), at cost
+\(O((L+K_2/r^2)/r^2)\) by the derivative bound.
+Removing the factor \((r/t)^2\e^{-h^2/4}\) in the resulting constant
+term costs \(O(|H_\varphi(r)|/r^3)\) by the same moment estimate
+as before. The \(B_\varphi\) term costs \(O(L/r)\). Consequently
+\[
+ |F_\varphi-H_\varphi/r|\le C(L/r+K_2/r^2),\qquad
+ |(H_\varphi/r)'|\le C(L/r^2+K_2/r^3).
+\]
+Thus \(F_\varphi\) has a limit with error \(O(L/r+K_2/r^2)\).
+This positive functional is bounded in the uniform norm because
+\(r^2\uav(r)\) is bounded. By density and the Riesz representation
+theorem it defines a measure \(\nu\), with \(\nu(\mathbb S^2)=A\).
+For a Lipschitz test use smooth approximations at scale \(1/r\).
+In a fixed finite atlas, convolving the localized functions with
+a smooth approximate identity gives uniform error \(O(L/r)\),
+first derivatives \(O(L)\) and second derivatives \(O(rL)\), now
+with \(L=\|\varphi\|_\infty+\operatorname{Lip}(\varphi)\).
+The uniform mass bounds give the claimed rate.
+\end{proof}
+
+For the compact data of \thm{thm:D}, the physical signal stays
+nonnegative up to blow-up. Adding a spatial constant before cutting
+off the profile changes neither its field nor its source on the inner
+ball. This is why the convergence in \eqref{eq:rate} is consistent with
+the logarithmic divergence of the exact potential.
+
+\section{A conditional count for higher profiles}\label{sec:extra}
+The construction of the stable graphs above does not use a spectral
+count for higher PE profiles. A count is available as a separate
+implication if we take the PE results of Li, Sun and Zhang~\cite{LSZ}
+as hypotheses. We compare their numbering with that of \prop{prop:continue} below.
+
+\begin{corollary}[Conditional spectral count]\label{cor:count}
+Assume the profile estimates and spectral conclusions of
+\cite[Proposition 2.1, Lemma 2.8, Theorem 3.3 and Proposition 3.31]{LSZ}.
+For each fixed sufficiently large index \(n\) in that work the PE
+density \(P_*\) has a unique nearby stationary continuation in \(X^2\)
+about \((P_*,P_*)\) for all sufficiently small \(\tau>0\) depending
+on \(n\). In the reduced-mass normalization of~\cite{LSZ} put
+\[
+ \Phi_n(r)=\frac1{2r^3}\int_0^r P_*(a)a^2\dd a,\qquad
+ N_n=\#\{r>0:(2+r\partial_r)\Phi_n(r)=0\}.
+\]
+At fixed center and time the PP unstable dimension is \(4+N_n\).
+Besides the four geometric modes there are \(N_n\) simple radial
+exponents greater than one, each converging to its corresponding PE
+exponent. The complementary semigroup decays exponentially and the
+local stable manifold allows nonradial perturbations.
+\end{corollary}
+\begin{proof}
+The assumed PE splitting on \(L^2\) consists of the simple radial
+modes, the semisimple geometric modes and an exponentially decaying
+complement. We first transfer this statement to \(X\).
+The flux \(P_*Kf+fKP_*\) is bounded on \(L^2\) by \(P_*\in L^3\),
+\(\|Kf\|_6\le C\|f\|_2\) and \(KP_*\in L^\infty\).
+The profile bounds give boundedness on \(H^j\), \(j=1,2\), by the
+product rule and \(\|\nabla Kf\|_{H^{j-1}}\le C\|f\|_{H^{j-1}}\).
+For terms where all derivatives fall on \(P_*\), use
+\(\nabla^jP_*\in L^3\) and \(Kf\in L^6\). Interpolation and the
+half-derivative gain of \secnum{sec:flow} give bounded smoothing from
+\(L^2\) to \(X\) at time one. The \(L^2\) semigroup in~\cite{LSZ}
+solves this integral equation by variation on its generator domain
+and density. Each eigenvector thus belongs to \(X\) by its time-one
+identity. The finite-dimensional projection restricts boundedly to
+\(X\), and applying smoothing over the last unit of time transfers the
+exponential decay estimate.
+
+Now repeat \secnum{sec:fund} with separate disjoint contours around
+the additional time-one eigenvalues. The inverse at one exists, so
+the same contraction gives local uniqueness of the continuation.
+It is radial by uniqueness and has positive density by the minimum
+argument there, using the positive limiting PE profile. Each additional
+disk has rank one. Conjugation preserves that disk, so its eigenvalue
+is real and its range is the complexification of a real line. Rotations
+commute with the flow and act trivially on this line by compactness
+and connectedness of \(SO(3)\). The mode is radial. The scalar
+semigroup on the line is continuous and starts at one, hence is
+exponential with exponent the real logarithm of its time-one multiplier.
+That exponent remains above one for small \(\tau\). The geometric
+exponents are fixed by symmetry as in \secnum{sec:spectral}.
+The remaining power estimate gives continuous-time decay, and
+\lem{lem:graph} gives the manifold.
+\end{proof}
+
+\smallskip\noindent\emph{Identification of the branches.}
+Keep the hypotheses of Corollary~\ref{cor:count}.
+For clarity let \(j\) be the index in~\cite{LSZ} and
+\(\widehat\mu_j\) its scale. By \cite[Proposition 2.1]{LSZ},
+\(\Phi_j(0)=1/(6\widehat\mu_j^2)\), so
+\(P_*(0)=\widehat\mu_j^{-2}\) in our normalization. At infinity
+\(H=2r^2\Phi_j\) has \(\alpha=2\varepsilon_j\to0\) and
+\(p=DH=O(|\varepsilon_j|r^{-2})\) by \cite[Lemma 2.8]{LSZ}.
+Hence the exterior lies in the contraction ball of \eqref{eq:fixed}
+and the interior is fixed by regularity. This is one of the matches
+of \prop{prop:continue} at \(\tau=0\), with \(m=0\).
+
+For its index \(n(j)\), the two phase formulas give
+\[
+ -\omega\log\widehat\mu_j=n(j)\pi+\theta_0(0)+o(1)
+             =j\pi-\vartheta_0+e_j,\qquad |e_j|<\pi/4 ,
+\]
+where the second formula is \cite[(2.4)]{LSZ}.
+The integers \(n(j)-j\) are therefore eventually constant, since their
+multiples of \(\pi\) lie in a fixed interval of length less than
+\(\pi\). Both enumerations use consecutive large integers.
+Thus the count applies to every sufficiently late branch of
+\thm{thm:A} near its PE endpoint, by continuity and local uniqueness.
+By \cite[Theorem 3.3]{LSZ} it is \(4+n+N_*\) for a fixed integer
+offset \(N_*\) in our indexing. The range of \(\tau\) for this
+spectral conclusion can depend on \(n\), even though the profile
+construction is uniform.
+
+\section*{Scope of the calculations}
+The accompanying script uses rational polynomial arithmetic to check
+the radial and angular flux identities, the linearization, the adjoint
+primitives and the first eighteen positive orders of the paired
+series for \eqref{eq:matrix}. Further checks cover the explicit PE
+profile, the source transformation, heat multipliers, scaling and
+integrability exponents, the Gaussian signal identity and the moment
+bounds in \eqref{eq:means}. Series convergence, transversality, uniform
+matching, the stable graphs and the PDE estimates are proved analytically.
+No proof depends on a finite truncation.
+
+\section*{Author contributions and use of AI}
+This manuscript was prepared with AI assistance from Antigravity and Codex for proof exploration, computational verification, and manuscript editing. All mathematical statements, proofs, and conclusions were reviewed and verified by the authors, who take full responsibility for the work.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.38\baselineskip}
+\setlength{\parsep}{0pt}
+\bibitem{ACM}
+F.~Alvarez Borges, K.~Carrapatoso and S.~Mischler,
+\href{https://doi.org/10.4171/RMI/1571}{On the self-similar stability of the parabolic-parabolic Keller--Segel equation},
+\emph{Rev. Mat. Iberoam.} \textbf{42} (2026), no.~4, 1331--1362.
+
+\bibitem{BZ}
+P.~Biler and J.~Zienkiewicz,
+\href{https://doi.org/10.1007/s00028-018-0469-8}{Blowing up radial solutions in the minimal Keller--Segel model of chemotaxis},
+\emph{J. Evol. Equ.} \textbf{19} (2019), no.~1, 71--90.
+
+\bibitem{CS}
+L.~D.~Chabi and P.~Souplet,
+\href{https://doi.org/10.1007/s00205-026-02234-z}{Sharp macroscopic blow-up behavior for the parabolic-elliptic Keller--Segel system in dimensions \(n\ge3\)},
+\emph{Arch. Ration. Mech. Anal.} \textbf{250} (2026), no.~5, article~86.
+
+\bibitem{CZ}
+C.~Collot and K.~Zhang,
+\href{https://arxiv.org/abs/2406.11358}{On the stability of Type I self-similar blowups for the Keller--Segel system in three dimensions and higher},
+preprint, arXiv:2406.11358 (2024).
+
+\bibitem{HMV}
+M.~A.~Herrero, E.~Medina and J.~J.~L.~Velázquez,
+\href{https://doi.org/10.1016/S0377-0427(98)00104-6}{Self-similar blow-up for a reaction-diffusion system},
+\emph{J. Comput. Appl. Math.} \textbf{97} (1998), nos.~1--2, 99--119.
+
+\bibitem{LSZ}
+T.~Li, Y.~Sun and K.~Zhang,
+\href{https://arxiv.org/abs/2609.06479}{Nonradial stability of an infinite family of self-similar blow-up profiles for the three-dimensional Keller--Segel equation},
+preprint, arXiv:2609.06479 (2026).
+
+\bibitem{LZ}
+Z.~Li and T.~Zhou,
+\href{https://doi.org/10.1007/s40818-026-00257-z}{Nonradial stability of self-similar blowup to the Keller--Segel equation in three dimensions},
+\emph{Ann. PDE} \textbf{12} (2026), no.~2, article~29.
+Numbering follows \href{https://arxiv.org/abs/2501.07073}{arXiv:2501.07073}.
+
+\bibitem{NWZ}
+V.~T.~Nguyen, Z.-A.~Wang and K.~Zhang,
+\href{https://doi.org/10.1016/j.jde.2025.114033}{Infinitely many self-similar blow-up profiles for the Keller--Segel system in dimensions 3 to 9},
+\emph{J. Differential Equations} \textbf{458} (2026), 114033.
+
+\bibitem{WXZ}
+Z.~Wang, J.~Xin and Z.~Zhang,
+\href{https://doi.org/10.1007/s10915-025-02816-1}{A novel stochastic interacting particle-field algorithm for 3D parabolic-parabolic Keller--Segel chemotaxis system},
+\emph{J. Sci. Comput.} \textbf{102} (2025), no.~3, article~75.
+
+\bibitem{W}
+M.~Winkler,
+\href{https://doi.org/10.1016/j.matpur.2013.01.020}{Finite-time blow-up in the higher-dimensional parabolic--parabolic Keller--Segel system},
+\emph{J. Math. Pures Appl.} (9) \textbf{100} (2013), no.~5, 748--767.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng,
+\href{https://doi.org/10.5281/zenodo.25652309}{A sharp mass dichotomy for multispecies Keller--Segel systems},
+Zenodo (2026), doi:10.5281/zenodo.25652309.
+\end{thebibliography}
+\endgroup
+\end{document}
