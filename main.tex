@@ -2085,8 +2085,13 @@ bounds in \eqref{eq:means}. Series convergence, transversality, uniform
 matching, the stable graphs and the PDE estimates are proved analytically.
 No proof depends on a finite truncation.
 
+\paragraph{Formalization scope.}
+The Lean~4 companion verifies the radial Euler reduction from the scalar flux and signal equations, the formal primal--adjoint pairing at every order, and the strict pairing inequalities for solutions of the exterior and adjoint systems with the prescribed asymptotic and initial data.
+For a positive bounded continuous mean, it derives the inverse-square tail from the scalar divergence laws with bounded continuous weighted drift and, when \(\tau>0\), the Gaussian formula for \(b\) from the averaged signal equation with regular center and quadratically bounded flux.
+None of Theorems~A--E is formalized in full, as the passage from the PDE to the scalar equations, profile construction and matching, stability, realization by compact data and angular measure convergence remain outside Lean.
+
 \section*{Author contributions and use of AI}
-This manuscript was prepared with AI assistance from Antigravity and Codex for proof exploration, computational verification, and manuscript editing. All mathematical statements, proofs, and conclusions were reviewed and verified by the authors, who take full responsibility for the work.
+This manuscript was prepared with AI assistance from Antigravity and Codex for proof exploration, computational verification, Lean 4 formalization, and manuscript editing. All mathematical statements, proofs, and conclusions were reviewed and verified by the authors, who take full responsibility for the work.
 
 \begingroup
 \small

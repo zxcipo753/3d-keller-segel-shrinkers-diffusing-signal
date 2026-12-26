@@ -1,7 +1,9 @@
 # Three-dimensional Keller–Segel shrinkers with a diffusing signal
 
 Peiwei Wu and Qian Peng  
-December 27, 2026
+December 27, 2026 · Version 1.1.0
+
+This version adds a Lean 4 companion to the [paper](main.pdf). The statements and proofs are unchanged from the [original paper on Zenodo (v1.0.0)](https://doi.org/10.5281/zenodo.25666909).
 
 The paper studies linear population diffusion in three dimensions. PE denotes an elliptic signal and PP a diffusing signal with relaxation time $\tau>0$. The main system has no signal degradation. The sources are the density $u$ and $w=-\Delta v$, where $v$ is the signal.
 
@@ -21,7 +23,32 @@ Corollary 10.1 treats linear signal degradation and sufficiently small prescribe
 
 The spectral input for Theorem B is [Li and Zhou, Proposition 2.16 and (2.69)](https://arxiv.org/abs/2501.07073). Section 12 is conditional on the profile and spectral results of [Li, Sun and Zhang](https://arxiv.org/abs/2609.06479). It identifies the two indexings up to a fixed shift. The interval for the spectral count may depend on the index. Theorems A–E are independent of that count.
 
-## Reproduction
+## What Lean proves
+
+**The formalization is partial.** Each of Theorems A–E and the conditional spectral count in Section 12 requires arguments outside Lean.
+
+For Theorem E, Lean starts with a positive bounded continuous mean, bounded continuous weighted drift and the scalar divergence laws with regular flux at the origin. It proves that $r^2u(r)$ tends to a strictly positive limit. For $\tau>0$, it also derives the Gaussian formula for $b$ from the averaged signal equation with a regular center and quadratically bounded flux. The paper derives the scalar equations from the PDE and proves weak convergence of the angular measures.
+
+For Theorem A, Lean derives the radial Euler system from the scalar equations and proves the formal pairing identity at every order. The distinction between two further results matters for the matching argument.
+
+* `exterior_slope` proves $0<-P<Q$ for the full weighted pairings of two prescribed exterior columns with the adjoint solution. Identifying $-P/Q$ with the slope of the matched branches requires an additional analytic argument.
+* `slope_limit` converts a normalized residual limit into a ratio limit. Under its nonvanishing hypotheses the two limits are equivalent. The paper supplies the estimates for the actual branches.
+
+For the remaining results, Lean covers selected scaling, operator and flow identities. Profile construction, nonlinear matching, stability and realization by compact data rely on the analytic proofs.
+
+## Checking the archive
+
+From a fresh copy of this directory, verify the package before rebuilding the PDF.
+
+```sh
+shasum -a 256 -c SHA256SUMS.txt
+tar -xJf keller-segel-3d-diffusing-lean4-l102.tar.xz
+(cd LEAN_BUNDLE && shasum -a 256 -c SHA256SUMS)
+```
+
+Start with `LEAN_BUNDLE/SCOPE.md` for the hypotheses and their connection to the paper. The library contains 109 theorems across 19 modules including the import entry point. The archived `verification.json` and `logs/nanoda.log` record the remote check of 50,077 declarations including dependencies. The files under `companion/` are the original manuscript and Python inputs used for that check. The revised manuscript is at the top level.
+
+## Building the paper and checking finite identities
 
 `main.tex` contains the bibliography. `main.pdf` is the typeset paper. Build and check the files from this directory with Tectonic and Python 3.8 or later.
 
@@ -41,4 +68,8 @@ The verifier uses the standard library, runs in one process and needs no network
 | `spherical_mean` | Integrated flux and rational moment bounds |
 | `trace_and_signal` | Integrability powers for two singular traces, heat norm scaling, Gaussian flux and tail coefficients |
 
-The infinite series, signs on the half-line, rank and matching arguments, analytic estimates, spectral transfer, stable manifolds, measure convergence and all PDE conclusions rely on the proofs in the paper. No numerical root or finite truncation is a premise.
+The Python checks are independent of the Lean proofs. No numerical root or finite truncation is a premise of the paper.
+
+## Citation and license
+
+See [CITATION.cff](CITATION.cff) for the citation and [LICENSE](LICENSE) for the Creative Commons Attribution 4.0 International terms.
